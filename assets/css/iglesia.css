@@ -90,6 +90,7 @@ h2 { font-family:'Fraunces',serif; font-weight:400; font-size:clamp(30px,4.6vw,5
 .close .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; margin-top:28px; border-top:1px solid rgba(248,245,240,.15); padding-top:28px; font-size:15px; }
 .close .grid .label { color:var(--gold); }
 .close .epyl { margin-top:36px; padding:18px 22px; border:1px solid rgba(248,245,240,.2); border-radius:16px; display:flex; justify-content:space-between; gap:14px; align-items:center; }
+.close .epyl + .epyl { margin-top:12px; }
 .sign { margin-top:40px; font-family:'Fraunces',serif; font-style:italic; font-size:22px; color:var(--gold); }
 
 /* mobile bar */
