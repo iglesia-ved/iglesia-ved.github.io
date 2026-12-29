@@ -14,7 +14,7 @@ services:
     name_es: "Culto principal"
     name_de: "Hauptgottesdienst"
     name_fr: "Culte principal"
-sunday:  # the rest of the Sunday, before the main service. There are no activities on other days
+sunday:  # the rest of the Sunday, before the main service
   - opens: "10:00"
     name: "Home visits and discipleship for families"
     name_es: "Visitas a hogares y discipulado a familias"
@@ -25,3 +25,23 @@ sunday:  # the rest of the Sunday, before the main service. There are no activit
     name_es: "Discipulado"
     name_de: "Jüngerschaft"
     name_fr: "Discipulat"
+week:  # first the prayer service, then the music classes
+  - day: Wednesday
+    day_es: miércoles
+    day_de: Mittwoch
+    day_fr: mercredi
+    opens: "19:00"
+    name: "Prayer service"
+    name_es: "Culto de oración"
+    name_de: "Gebetsgottesdienst"
+    name_fr: "Culte de prière"
+  - day: Saturday
+    day_es: sábado
+    day_de: Samstag
+    day_fr: samedi
+    opens: "16:00"
+    price: "S/ 10"  # per class
+    name: "Music classes for young people: piano, guitar and violin"
+    name_es: "Clases de música para jóvenes: piano, guitarra y violín"
+    name_de: "Musikunterricht für junge Leute: Klavier, Gitarre und Geige"
+    name_fr: "Cours de musique pour les jeunes : piano, guitare et violon"

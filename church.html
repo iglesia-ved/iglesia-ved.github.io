@@ -62,7 +62,9 @@ description: "Iglesia Bautista VED (Vida en Dios), una joven iglesia en Cusco, P
         <div><dt data-i18n="visit.where">Where</dt><dd><span data-i18n="visit.place">San Jerónimo, Cusco</span><br><span class="visit__note" data-i18n="visit.landmark">Near the Derrama Magisterial</span><br><a href="#llegar" data-i18n="way.title">How to get here</a></dd></div>
         {% assign sv = site.data.church.services[0] %}<div><dt data-i18n="visit.when">When</dt>
           {% for w in site.data.church.sunday %}<dd>{% capture d %}{% include tx.html o=sv f="day" %}{% endcapture %}{{ d | strip }}, <time>{{ w.opens }}</time><br><span class="visit__note">{% include tx.html o=w f="name" %}</span></dd>
-          {% endfor %}<dd>{% capture d %}{% include tx.html o=sv f="day" %}{% endcapture %}{{ d | strip }}, <time>{{ sv.opens }}–{{ sv.closes }}</time><br><span class="visit__note">{% include tx.html o=sv f="name" %}</span></dd></div>
+          {% endfor %}<dd>{% capture d %}{% include tx.html o=sv f="day" %}{% endcapture %}{{ d | strip }}, <time>{{ sv.opens }}–{{ sv.closes }}</time><br><span class="visit__note">{% include tx.html o=sv f="name" %}</span></dd>
+          {% for w in site.data.church.week %}<dd>{% capture d %}{% include tx.html o=w f="day" %}{% endcapture %}{{ d | strip }}, <time>{{ w.opens }}</time><br><span class="visit__note">{% include tx.html o=w f="name" %}</span><br>{% if w.price %}<a href="/musica/" data-i18n="mus.see">See the classes</a>{% else %}<a href="/escribenos/?para=oracion" data-i18n="visit.pray_btn">Send a prayer request</a>{% endif %}</dd>
+          {% endfor %}</div>
         <div><dt data-i18n="visit.home">At home</dt><dd><span data-i18n="visit.home_text">You can ask us to visit you at home.</span><br><a href="/escribenos/?para=visita" data-i18n="visit.home_btn">Request a visit</a></dd></div>
         <div><dt data-i18n="visit.write">Questions</dt><dd><a href="/escribenos/" data-i18n="ask.link">Write to us</a><br><a href="mailto:iglesiabautistaved@gmail.com">iglesiabautistaved@gmail.com</a></dd></div>
       </dl>

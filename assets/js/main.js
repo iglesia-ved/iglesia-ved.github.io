@@ -343,8 +343,9 @@
   /* ---------- /escribenos/: prayer, home visit, sign-up or question. If it cannot be sent, the same text is offered as an email ---------- */
   const ask = document.getElementById("askForm");
   if (ask) {
-    const want = [...ask.para].find((r) => r.value === new URLSearchParams(location.search).get("para"));
+    const q = new URLSearchParams(location.search), want = [...ask.para].find((r) => r.value === q.get("para"));
     if (want) want.checked = true;
+    if (q.get("mensaje")) ask.mensaje.value = q.get("mensaje");
     const sync = () => {
       const kind = ask.para.value;
       ask.querySelectorAll("[data-for]").forEach((el) => { el.hidden = !el.dataset.for.split(" ").includes(kind); });

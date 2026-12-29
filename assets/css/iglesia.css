@@ -52,6 +52,21 @@ h2 { font-family:'Fraunces',serif; font-weight:400; font-size:clamp(30px,4.6vw,5
 .sunday .row { display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; }
 .chip { display:inline-flex; align-items:center; gap:6px; padding:9px 14px; border-radius:99px; border:1px solid var(--line); font-size:14px; font-weight:500; background:var(--paper); }
 
+/* wednesday + saturday */
+.week { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+.wk { display:grid; grid-template-columns:auto 1fr; align-content:end; gap:4px 12px; min-height:290px; padding:clamp(22px,3vw,32px); border-radius:22px; background:var(--paper-2); }
+.wk .label { align-self:center; font-size:15px; }
+.wk b { font-family:'Fraunces',serif; font-weight:500; font-size:22px; color:var(--green); }
+.wk > :not(.label, b) { grid-column:1/-1; }
+.wk h3 { margin:0; font-family:'Fraunces',serif; font-weight:400; font-size:clamp(28px,3.4vw,38px); line-height:1.08; letter-spacing:-.02em; }
+.wk p { max-width:42ch; margin:4px 0 14px; color:var(--stone); }
+.wk .row { display:flex; flex-wrap:wrap; gap:10px; }
+.wk .chip { min-height:44px; padding-inline:18px; font-weight:600; background:#fff; }
+.wk--music { color:#fff; background:linear-gradient(90deg, #16291F 47%, rgba(22,41,31,0) 78%) no-repeat, #16291F url(/assets/img/musica/violin.jpg) 100% 50%/auto 100% no-repeat; }
+.wk--music p { max-width:27ch; }
+.wk--music :is(.label, b, p) { color:#fff; }
+.wk--music .chip { color:var(--ink); border-color:#fff; }
+
 /* story + pastor */
 .split { display:grid; grid-template-columns:1fr 1fr; gap:clamp(28px,5vw,64px); align-items:center; }
 .split img { border-radius:22px; aspect-ratio:4/3; object-fit:cover; width:100%; }
@@ -92,7 +107,10 @@ h2 { font-family:'Fraunces',serif; font-weight:400; font-size:clamp(30px,4.6vw,5
   .nav .wrap { flex-wrap:wrap; height:auto; padding-top:9px; gap:2px 10px; }
   .nav nav { order:3; width:calc(100% + 12px); margin-inline:-6px; justify-content:space-between; gap:0; }
   .nav nav a { padding:11px 6px 13px; font-size:clamp(13px,3.7vw,15px); }
-  .sunday__card, .split, .event { grid-template-columns:1fr; }
+  .sunday__card, .split, .event, .week { grid-template-columns:1fr; }
+  .wk { min-height:0; }
+  .wk--music { min-height:440px; background:linear-gradient(180deg, rgba(22,41,31,0) 20%, #16291F 74%), #16291F url(/assets/img/musica/violin.jpg) 50% 0/100% auto no-repeat; }
+  .wk--music p { max-width:none; }
   .close .grid { grid-template-columns:1fr; }
   .sticky { display:grid; grid-template-columns:repeat(3,1fr); position:fixed; left:10px; right:10px; bottom:calc(10px + env(safe-area-inset-bottom)); z-index:30; background:var(--green); color:var(--paper); border-radius:18px; padding:6px; box-shadow:0 10px 30px rgba(0,0,0,.25); }
   .sticky a { text-align:center; padding:10px 4px; font-size:13px; font-weight:600; border-radius:12px; }
