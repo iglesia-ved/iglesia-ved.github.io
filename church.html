@@ -59,7 +59,7 @@ description: "Iglesia Bautista VED (Vida en Dios), una joven iglesia en Cusco, P
     <div class="visit reveal" id="visit">
       <h2 class="h-sub" data-i18n="visit.title">Visit us</h2>
       <dl>
-        <div><dt data-i18n="visit.where">Where</dt><dd><span data-i18n="visit.place">San Jerónimo, Cusco</span><br><span class="visit__note" data-i18n="visit.landmark">Near the Derrama Magisterial</span><br><a href="{{ site.data.church.map }}" target="_blank" rel="noopener" data-i18n="visit.map">Open in Google Maps</a></dd></div>
+        <div><dt data-i18n="visit.where">Where</dt><dd><span data-i18n="visit.place">San Jerónimo, Cusco</span><br><span class="visit__note" data-i18n="visit.landmark">Near the Derrama Magisterial</span><br><a href="#llegar" data-i18n="way.title">How to get here</a></dd></div>
         {% assign sv = site.data.church.services[0] %}<div><dt data-i18n="visit.when">When</dt>
           {% for w in site.data.church.sunday %}<dd>{% capture d %}{% include tx.html o=sv f="day" %}{% endcapture %}{{ d | strip }}, <time>{{ w.opens }}</time><br><span class="visit__note">{% include tx.html o=w f="name" %}</span></dd>
           {% endfor %}<dd>{% capture d %}{% include tx.html o=sv f="day" %}{% endcapture %}{{ d | strip }}, <time>{{ sv.opens }}–{{ sv.closes }}</time><br><span class="visit__note">{% include tx.html o=sv f="name" %}</span></dd></div>
@@ -68,10 +68,12 @@ description: "Iglesia Bautista VED (Vida en Dios), una joven iglesia en Cusco, P
       </dl>
     </div>
 
+    <div style="margin-top:var(--m-xl)">{% include croquis.html %}</div>
+
     <div class="faq reveal" id="preguntas">
       <h2 class="h-sub" data-i18n="faq.title">Frequent questions</h2>
       {% assign sv = site.data.church.services[0] %}{% for item in site.data.faq %}{% capture q %}{% include tx.html o=item f="q" %}{% endcapture %}{% capture a %}{% include tx.html o=item f="a" %}{% endcapture %}
-      <details><summary>{{ q | strip }}</summary><p>{{ a | strip | replace: "[opens]", sv.opens | replace: "[closes]", sv.closes }}{% if item.url %} <a href="{% case item.url %}{% when "map" %}{{ site.data.church.map }}{% when "epyl" %}{{ site.epyl_url }}/{% else %}{{ item.url }}{% endcase %}">{% include tx.html o=item f="cta" %}</a>{% endif %}</p></details>{% endfor %}
+      <details><summary>{{ q | strip }}</summary><p>{{ a | strip | replace: "[opens]", sv.opens | replace: "[closes]", sv.closes }}{% if item.url %} <a href="{% case item.url %}{% when "map" %}#llegar{% when "epyl" %}{{ site.epyl_url }}/{% else %}{{ item.url }}{% endcase %}">{% include tx.html o=item f="cta" %}</a>{% endif %}</p></details>{% endfor %}
     </div>
 
     <div class="row gap-l reveal" style="margin-top:var(--m-2xl); justify-content:space-between; align-items:flex-end;">

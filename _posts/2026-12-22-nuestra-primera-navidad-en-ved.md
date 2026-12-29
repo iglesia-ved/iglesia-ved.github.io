@@ -4,6 +4,7 @@ title: "Our first Christmas at VED. Life in God"
 title_es: "Nuestra primera Navidad en VED. Vida en Dios"
 title_de: "Unser erstes Weihnachten bei VED. Leben in Gott"
 title_fr: "Notre premier Noël à VED. Vie en Dieu"
+landscape: true
 kind: Church
 place: "Cusco"
 excerpt: "We are thankful for having had this time of fellowship together as a church. This year has been a good year of beginning for the VED Baptist Church."

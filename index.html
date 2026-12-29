@@ -34,7 +34,7 @@ image: /assets/img/posts/2026-11-ved-church/ved-church-cusco-2026-01.jpg
   <span class="eyebrow">Iglesia Bautista VED · Vida en Dios</span>
   <h1>Venid, <em>VED</em><br>el lugar.</h1>
   <p>Una joven iglesia bautista en Cusco que predica la tumba vacía a cada alma de la ciudad. Te esperamos este domingo.</p>
-  <div class="row"><a class="btn btn--accent" href="#domingo">Planea tu visita</a><a class="btn btn--light" href="{{ ch.map }}" target="_blank" rel="noopener">Cómo llegar</a></div>
+  <div class="row"><a class="btn btn--accent" href="#domingo">Planea tu visita</a><a class="btn btn--light" href="#llegar">Cómo llegar</a></div>
 </div></section>
 
 <div class="wrap sunday" id="domingo">
@@ -55,6 +55,8 @@ image: /assets/img/posts/2026-11-ved-church/ved-church-cusco-2026-01.jpg
     </ul>
   </div>
 </div>
+
+<section style="padding-bottom:0"><div class="wrap">{% include croquis.html es=true %}</div></section>
 
 <section id="historia"><div class="wrap split">
   <img src="/assets/img/posts/2026-11-ved-church/ved-church-cusco-2026-02.s.jpg" alt="La congregación de VED en su local" loading="lazy">
@@ -96,7 +98,7 @@ image: /assets/img/posts/2026-11-ved-church/ved-church-cusco-2026-01.jpg
   <h2>Preguntas frecuentes</h2>
   <div class="faq">
     {%- for f in site.data.faq %}
-    <details><summary>{{ f.q_es }}</summary><p>{{ f.a_es | replace: "[opens]", sv.opens | replace: "[closes]", sv.closes }}{% if f.url %} <a href="{% case f.url %}{% when "map" %}{{ ch.map }}{% when "epyl" %}{{ site.epyl_url }}/{% else %}{{ f.url }}{% endcase %}">{{ f.cta_es }}</a>{% endif %}</p></details>
+    <details><summary>{{ f.q_es }}</summary><p>{{ f.a_es | replace: "[opens]", sv.opens | replace: "[closes]", sv.closes }}{% if f.url %} <a href="{% case f.url %}{% when "map" %}#llegar{% when "epyl" %}{{ site.epyl_url }}/{% else %}{{ f.url }}{% endcase %}">{{ f.cta_es }}</a>{% endif %}</p></details>
     {%- endfor %}
   </div>
   <p style="margin-top:26px"><a class="btn btn--dark" href="/escribenos/?para=pregunta">Haz otra pregunta</a></p>
@@ -121,7 +123,7 @@ image: /assets/img/posts/2026-11-ved-church/ved-church-cusco-2026-01.jpg
   <p style="margin-top:28px;font-size:13px;opacity:.7"><a href="/privacidad/">Privacidad</a> · <a href="/give/">Ofrendar</a> · <a href="/updates/">Noticias</a></p>
 </div></section>
 
-<nav class="sticky" aria-label="Accesos"><a href="#domingo">Este domingo</a><a href="{{ ch.map }}" target="_blank" rel="noopener">Cómo llegar</a><a href="/escribenos/?para=oracion">Oración</a></nav>
+<nav class="sticky" aria-label="Accesos"><a href="#domingo">Este domingo</a><a href="#llegar">Cómo llegar</a><a href="/escribenos/?para=oracion">Oración</a></nav>
 
 <script>
 (function () {
