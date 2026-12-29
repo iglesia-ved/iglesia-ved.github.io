@@ -5,7 +5,7 @@ title_es: Clases de música
 seo_title: "Clases de música en San Jerónimo, Cusco: piano, guitarra y violín"
 permalink: /musica/
 image: /assets/img/musica/clases-de-musica-cusco.jpg
-description: "Clases de piano, guitarra y violín para jóvenes en San Jerónimo, Cusco. Sábados a las 4 p. m., S/ 10 por clase. Trae tu instrumento."
+description: "Clases de piano, guitarra y violín para jóvenes en San Jerónimo, Cusco. Sábados a las 4 p. m., S/ 10 por clase. Trae tu guitarra o violín; el piano está en la iglesia."
 no_subscribe: true
 no_pill: true
 ---
@@ -22,6 +22,7 @@ no_pill: true
 .mus dl > div { display:contents; }
 .mus dt { font-size:15px; opacity:.75; }
 .mus dd { margin:0; font:400 24px/1.2 var(--font-display); }
+.mus dd small { display:block; margin-top:4px; font:400 15px/1.4 var(--font-grotesk); opacity:.8; }
 .mus__day { display:inline-block; } .mus__day::first-letter { text-transform:uppercase; }
 .mus__go { display:flex; flex-wrap:wrap; gap:12px; }
 .mus .btn { justify-content:center; min-height:52px; border-color:rgb(248 245 240/.5); color:var(--paper); }
@@ -56,7 +57,7 @@ no_pill: true
       <dl>
         <div><dt data-i18n="mus.when">When</dt><dd>{% capture d %}{% include tx.html o=w f="day" %}{% endcapture %}<span class="mus__day">{{ d | strip }}</span>, <time>{{ w.opens }}</time></dd></div>
         <div><dt data-i18n="mus.cost">Cost</dt><dd>{{ w.price }} <span data-i18n="mus.per">per class</span></dd></div>
-        <div><dt data-i18n="mus.bring">What to bring</dt><dd data-i18n="mus.bring_v">Your instrument</dd></div>
+        <div><dt data-i18n="mus.bring">What to bring</dt><dd><span data-i18n="mus.bring_v">Your guitar or violin</span><small data-i18n="mus.piano_note">For piano, you use the one at church</small></dd></div>
       </dl>
       <div class="mus__go">
         <a class="btn is-main" href="/escribenos/?para=evento&amp;mensaje={{ 'Clases de música' | url_encode }}" data-i18n="mus.signup">Sign up</a>
