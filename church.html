@@ -29,7 +29,7 @@ description: "Iglesia Bautista VED (Vida en Dios), una joven iglesia en Cusco, P
       </div>
     </div>
 
-    <div class="split split--reverse reveal" style="margin-top:96px;">
+    <div class="split split--reverse reveal" style="margin-top:var(--m-2xl);">
       <figure class="split__media">
         <img src="/assets/img/posts/2026-11-ved-church/ved-church-cusco-2026-03.s.jpg" alt="The wall of Matthew 28:6 at VED, Cusco">
       </figure>
@@ -63,12 +63,18 @@ description: "Iglesia Bautista VED (Vida en Dios), una joven iglesia en Cusco, P
         {% for sv in site.data.church.services %}<div><dt data-i18n="visit.when">When</dt><dd>{% capture d %}{% include tx.html o=sv f="day" %}{% endcapture %}{{ d | strip }}, <time>{{ sv.opens }}–{{ sv.closes }}</time><br><span class="visit__note">{% include tx.html o=sv f="name" %}</span></dd>
           {% for w in site.data.church.week %}<dd>{% capture d %}{% include tx.html o=w f="day" %}{% endcapture %}{{ d | strip }}{% if w.opens %}, <time>{{ w.opens }}</time>{% endif %}<br><span class="visit__note">{% include tx.html o=w f="name" %}</span></dd>
           {% endfor %}</div>{% endfor %}
-        <div><dt data-i18n="visit.home">At home</dt><dd><span data-i18n="visit.home_text">You can ask us to visit you at home.</span><br><a href="mailto:iglesiabautistaved@gmail.com?subject=Visita%20a%20mi%20casa" data-i18n="visit.home_btn">Request a visit</a></dd></div>
-        <div><dt data-i18n="visit.write">Questions</dt><dd><a href="mailto:iglesiabautistaved@gmail.com">iglesiabautistaved@gmail.com</a></dd></div>
+        <div><dt data-i18n="visit.home">At home</dt><dd><span data-i18n="visit.home_text">You can ask us to visit you at home.</span><br><a href="/escribenos/?para=visita" data-i18n="visit.home_btn">Request a visit</a></dd></div>
+        <div><dt data-i18n="visit.write">Questions</dt><dd><a href="/escribenos/" data-i18n="ask.link">Write to us</a><br><a href="mailto:iglesiabautistaved@gmail.com">iglesiabautistaved@gmail.com</a></dd></div>
       </dl>
     </div>
 
-    <div class="row gap-l reveal" style="margin-top:96px; justify-content:space-between; align-items:flex-end;">
+    <div class="faq reveal" id="preguntas">
+      <h2 class="h-sub" data-i18n="faq.title">Frequent questions</h2>
+      {% assign sv = site.data.church.services[0] %}{% for item in site.data.faq %}{% capture q %}{% include tx.html o=item f="q" %}{% endcapture %}{% capture a %}{% include tx.html o=item f="a" %}{% endcapture %}
+      <details><summary>{{ q | strip }}</summary><p>{{ a | strip | replace: "[opens]", sv.opens | replace: "[closes]", sv.closes }}{% if item.url %} <a href="{% case item.url %}{% when "map" %}{{ site.data.church.map }}{% when "epyl" %}{{ site.epyl_url }}/{% else %}{{ item.url }}{% endcase %}">{% include tx.html o=item f="cta" %}</a>{% endif %}</p></details>{% endfor %}
+    </div>
+
+    <div class="row gap-l reveal" style="margin-top:var(--m-2xl); justify-content:space-between; align-items:flex-end;">
       <div style="max-width:520px;">
         <h3 class="h-sub" data-i18n="church.cta_title">Would you like to come and serve?</h3>
         <p class="body-text" data-i18n="church.cta_text" style="margin-top:16px;">We regularly welcome visiting churches and teams for short mission trips to Cusco — evangelism, teaching, construction, and Vacation Bible School. If your church is praying about a mission trip to Peru, we would love to talk.</p>

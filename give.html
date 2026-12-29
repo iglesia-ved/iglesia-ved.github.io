@@ -123,7 +123,7 @@ description: "Cómo apoyar a la familia Churata y al ministerio EPYL en Cusco, P
       <div class="gf__pay gf__pay--pray">
         <h3 data-i18n="support.card2_title">Pray &amp; Encourage</h3>
         <p data-i18n="support.card2_text">Send a note of encouragement or a prayer request — every message is read by the family.</p>
-        <a href="#contactForm" class="btn solid" data-i18n="support.card2_btn">Write a Message</a>
+        <a href="/escribenos/?para=oracion" class="btn solid" data-i18n="support.card2_btn">Write a Message</a>
       </div>
       <fieldset class="gf__step gf__if-serve">
         <legend><span>2</span><b data-i18n="trip.q_who">Who would come?</b></legend>
@@ -181,38 +181,7 @@ description: "Cómo apoyar a la familia Churata y al ministerio EPYL en Cusco, P
       <p class="body-text" data-i18n="support.intro">This ministry is sustained by God's people — near and far. Here are a few ways to be part of it, especially from outside Peru.</p>
     </div>
 
-    <form class="form" id="contactForm" action="#" onsubmit="return false;">
-      <div class="form__row">
-        <div>
-          <label for="f_name" data-i18n="support.form_name">Name</label>
-          <input id="f_name" name="name" type="text" required>
-        </div>
-        <div>
-          <label for="f_email" data-i18n="support.form_email">Email</label>
-          <input id="f_email" name="email" type="email" required>
-        </div>
-      </div>
-      <div class="form__row">
-        <div>
-          <label for="f_country" data-i18n="support.form_country">Country</label>
-          <input id="f_country" name="country" type="text">
-        </div>
-        <div>
-          <label for="f_reason" data-i18n="support.form_reason">Reason</label>
-          <select id="f_reason" name="reason">
-            <option data-i18n="support.form_reason_1">Encouragement / Prayer</option>
-            <option data-i18n="support.form_reason_2">Mission trip</option>
-            <option data-i18n="support.form_reason_3">Question about giving</option>
-            <option data-i18n="support.form_reason_4">Other</option>
-          </select>
-        </div>
-      </div>
-      <div>
-        <label for="f_msg" data-i18n="support.form_message">Message</label>
-        <textarea id="f_msg" name="message" required></textarea>
-      </div>
-      <button type="submit" class="btn on-dark" id="sendMsgBtn" style="width:fit-content;" data-i18n="support.form_submit">Send Message</button>
-    </form>
+    <a href="/escribenos/?para=oracion" class="btn on-dark" data-i18n="support.card2_btn">Write a Message</a>
   </div>
 </section>
 

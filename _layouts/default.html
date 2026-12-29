@@ -51,11 +51,11 @@
   <p><span data-i18n="notice.text">This site uses no advertising or tracking cookies.</span> <a href="/privacidad/" data-i18n="notice.more">Privacy</a></p>
   <button type="button" class="btn" data-i18n="notice.ok">Got it</button>
 </div>
-<div class="pill" id="newsPill">{% for p in site.posts limit: 3 %}
+{% unless page.no_pill or page.layout == "post" %}<div class="pill" id="newsPill">{% for p in site.posts limit: 3 %}
   <a href="{{ p.url }}"{% if forloop.first %} class="is-on"{% endif %}><b data-i18n="pill.new">New</b>{% include tx.html o=p f="title" %}</a>{% endfor %}
   {% assign arch = site.posts | where: "kind", "Archive" %}{% assign k = site.time | date: "%j" | modulo: arch.size %}{% assign a = arch[k] %}
   <a href="{{ a.url }}" class="pill__arch"><b data-i18n="pill.archive">{{ a.date | date: "%Y" }}</b>{% include tx.html o=a f="title" %}</a>
-</div>
+</div>{% endunless %}
 
 {% if page.hero %}
 <header class="page-hero" style="background-image:url(/{{ page.hero }})">
@@ -89,6 +89,7 @@
       </div>
       <div class="footer-col">
         <span class="label" data-i18n="footer.connect">Connect</span>
+        <a href="/escribenos/" data-i18n="ask.link">Write to us</a>
         <a href="mailto:iglesiabautistaved@gmail.com">iglesiabautistaved@gmail.com</a>
         <a href="https://youtube.com/@ministerioepyl" target="_blank" rel="noopener">YouTube · EPYL</a>
         <a href="https://www.facebook.com/ministerioepyl" target="_blank" rel="noopener">Facebook · EPYL</a>
@@ -111,7 +112,7 @@
 </footer>
 
 
-<dialog class="lightbox" id="lightbox"><img alt=""><p></p></dialog>
+<dialog class="lightbox" id="lightbox"><div class="lightbox__track"></div><p></p><nav><button type="button" data-step="-1" aria-label="‹">‹</button><span></span><button type="button" data-step="1" aria-label="›">›</button></nav></dialog>
 <script src="/assets/js/i18n.js?v={{ site.time | date: "%s" }}"></script>
 <script src="/assets/js/main.js?v={{ site.time | date: "%s" }}"></script>
 </body>

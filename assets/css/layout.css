@@ -272,6 +272,18 @@
 .gallery--land { grid-template-columns: repeat(auto-fill, minmax(min(46%, 320px), 1fr)); }
 .gallery--land img { aspect-ratio: 3/2; object-position: center; }
 .gallery .wide { grid-column: 1 / -1; aspect-ratio: 16/9; object-position: center; }
+.gallery__bar { display: none; }
+/* phones: one photo at a time, the next one peeking in so it is clear there are more */
+@media (max-width: 700px) {
+  .gallery:has(> :nth-child(2)) { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; margin-inline: calc(50% - 50vw); padding-inline: 20px; max-width: none; }
+  .gallery::-webkit-scrollbar { display: none; }
+  .gallery > :is(img, .wide) { flex: 0 0 86%; height: auto; aspect-ratio: 4/5; scroll-snap-align: center; scroll-snap-stop: always; }
+  .gallery:has(> :only-child) > img { width: 100%; }
+  .gallery--land > :is(img, .wide) { aspect-ratio: 3/2; }
+  .gallery + .gallery__bar { display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin-top: 12px; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .gallery__bar::before { content: ""; flex: 1; height: 2px; border-radius: 2px; background: linear-gradient(currentColor, currentColor) 0/calc(var(--p, 0) * 100%) 100% no-repeat, color-mix(in srgb, currentColor 20%, transparent); transition: background-size .25s var(--ease); }
+  .gallery__bar button:disabled { opacity: .3; }
+}
 [data-zoom] { cursor: zoom-in; }
 .courses { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 16px; }
 .courses iframe { width: 100%; aspect-ratio: 16/9; border: 0; border-radius: var(--r); background: var(--ink-soft); }
@@ -294,11 +306,17 @@
 .post__nav a { font-family: var(--font-display); font-size: 22px; line-height: 1.2; text-align: left !important; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 .post__nav .date { display: block; margin-bottom: 6px; }
 
-.lightbox { padding: 0; border: none; background: none; color: var(--paper); max-width: 96vw; max-height: 96svh; cursor: zoom-out; text-align: center; }
+.lightbox { padding: 0; border: none; background: none; color: var(--paper); width: 100vw; height: 100dvh; max-width: none; max-height: none; cursor: zoom-out; text-align: center; overflow: hidden; }
+.lightbox[open] { display: grid; grid-template-rows: 1fr auto auto; }
 .lightbox::backdrop { background: rgba(10,10,10,.94); }
-.lightbox img { max-width: 96vw; max-height: 86svh; margin: auto; border-radius: 8px; }
-.lightbox p { margin: 10px 0 0; font-size: 15px; }
+.lightbox__track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior: contain; min-height: 0; }
+.lightbox__track::-webkit-scrollbar { display: none; }
+.lightbox__track img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: contain; scroll-snap-align: center; scroll-snap-stop: always; }
+.lightbox p { margin: 10px 16px 0; font-size: 15px; }
 .lightbox p:empty { display: none; }
+.lightbox nav { display: flex; justify-content: center; align-items: center; gap: 18px; padding: 10px 0 max(14px, env(safe-area-inset-bottom)); font-size: 15px; }
+.lightbox.is-single nav { display: none; }
+.lightbox nav button, .gallery__bar button { width: 44px; height: 44px; border: 1px solid currentColor; border-radius: 50%; background: none; color: inherit; font: 24px/1 var(--font-grotesk); cursor: pointer; }
 
 .split__media, .carousel__item, .quote-card, .support-card:first-child { border-radius: var(--r); }
 
@@ -633,6 +651,37 @@ body:has(.notice:not([hidden])) .pill { display: none; }
 .legal li { margin-bottom: 8px; }
 .gf__legal { margin: 12px 0 0; font-size: 13px; color: var(--stone); clear: both; }
 .gf__legal a { color: inherit; }
+
+/* ---------- /escribenos/ ---------- */
+.ask-page { padding-top: 124px; } /* clears the fixed menu */
+.ask .gf__err a { text-decoration: underline; font-weight: 600; }
+.ask { gap: 22px; max-width: 620px; }
+.ask [hidden] { display: none !important; }
+.ask h1 { margin: 0 0 4px; font-size: clamp(34px, 5vw, 56px); line-height: 1.05; }
+.ask__f { display: grid; gap: 8px; }
+.ask__f b, .ask__check b { font-weight: 600; font-size: 16px; line-height: 1.35; }
+.ask__f i { font-style: normal; font-weight: 400; color: var(--stone); }
+.ask small { display: block; font-size: 14px; line-height: 1.45; color: var(--stone); }
+.ask__f input, .ask__f textarea { width: 100%; font: 16px/1.5 var(--font-grotesk); padding: 14px 16px; border: 1px solid var(--stone-light); border-radius: 12px; background: #fff; color: var(--ink); resize: vertical; }
+.ask__f :is(input, textarea):focus { outline: 2px solid var(--ved-green); outline-offset: 1px; border-color: transparent; }
+.ask__check { display: grid; grid-template-columns: 24px 1fr; gap: 12px; align-items: start; cursor: pointer; }
+.ask__check input { width: 24px; height: 24px; margin: 0; accent-color: var(--ved-green); }
+.ask > .btn { justify-self: start; min-width: 180px; justify-content: center; }
+.ask .gf__legal, .ask .gf__err { margin: 0; }
+.ask .gf__thanks h2 { margin: 0; font: 400 clamp(34px, 5vw, 52px)/1.1 var(--font-display); }
+@media (max-width: 640px) { .ask > .btn { width: 100%; } .ask .gf__opts { gap: 8px; } .ask .gf__opts span { padding: 10px 16px; font-size: 15px; } }
+
+/* ---------- Frequent questions ---------- */
+.faq { max-width: 760px; margin-top: var(--m-2xl); }
+.faq h2 { margin: 0 0 20px; }
+.faq details { border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent); }
+.faq details:last-child { border-bottom: 1px solid color-mix(in srgb, currentColor 22%, transparent); }
+.faq summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; font-size: 18px; font-weight: 500; line-height: 1.35; cursor: pointer; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; flex: none; font: 300 28px/1 var(--font-grotesk); }
+.faq [open] summary::after { content: "–"; }
+.faq p { margin: 0; padding: 0 32px 20px 0; line-height: 1.6; opacity: .85; }
+.faq p a { white-space: nowrap; color: inherit; text-decoration: underline; text-underline-offset: 4px; }
 
 /* ---------- Calendar ---------- */
 /* one ink per kind of activity, used only to mark days, never as decoration */

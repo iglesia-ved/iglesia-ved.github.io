@@ -1,0 +1,58 @@
+---
+layout: default
+title: Write to us
+title_es: Escríbenos
+seo_title: "Escríbenos: oración, visitas e inscripciones"
+permalink: /escribenos/
+description: "Pide oración, una visita a tu casa o información a la Iglesia Bautista VED, en San Jerónimo, Cusco."
+no_subscribe: true
+no_pill: true
+---
+{%- assign casa = site.data.church.week | where: "opens", "10:00" | first -%}
+<section class="ask-page">
+  <div class="wrap">
+    <form class="gf ask" id="askForm" action="#">
+      <h1 class="h-section" id="askTitle" data-i18n="ask.title">How can we help you?</h1>
+      <div class="gf__opts" role="radiogroup" aria-labelledby="askTitle">
+        <label><input type="radio" name="para" value="oracion" checked><span data-i18n="ask.pray">Prayer</span></label>
+        <label><input type="radio" name="para" value="visita"><span data-i18n="ask.visit">A home visit</span></label>
+        <label><input type="radio" name="para" value="evento"><span data-i18n="ask.event">Sign up for an activity</span></label>
+        <label><input type="radio" name="para" value="pregunta"><span data-i18n="ask.question">A question</span></label>
+      </div>
+
+      <label class="ask__f" data-for="visita" hidden>
+        <b data-i18n="ask.place">Your neighbourhood or address</b>
+        <small><span data-i18n="ask.visit_days">We visit homes on</span> {% capture d %}{% include tx.html o=casa f="day" %}{% endcapture %}{{ d | strip }}, {{ casa.opens }}.</small>
+        <input name="lugar" type="text" maxlength="160" autocomplete="street-address">
+      </label>
+      <label class="ask__f">
+        <b><span data-for="oracion" data-i18n="ask.msg_pray">What can we pray for?</span><span data-for="visita" data-i18n="ask.msg_visit" hidden>Anything you want to tell us (optional)</span><span data-for="evento" data-i18n="ask.msg_event" hidden>Which activity? How many are coming, and how old are the children?</span><span data-for="pregunta" data-i18n="ask.msg_question" hidden>Your question</span></b>
+        <textarea name="mensaje" rows="4" maxlength="1000"></textarea>
+      </label>
+      <label class="ask__f">
+        <b><span data-i18n="gf.name">Your name</span> <i data-for="oracion" data-i18n="ask.optional">(optional)</i></b>
+        <input name="nombre" type="text" maxlength="80" autocomplete="name">
+      </label>
+      <label class="ask__f">
+        <b><span data-i18n="ask.contact">Your WhatsApp or email</span> <i data-for="oracion" data-i18n="ask.optional">(optional)</i></b>
+        <input name="contacto" type="text" maxlength="120" autocomplete="tel" autocapitalize="none" pattern="[^@\s]+@[^@\s]+\.[A-Za-z]{2,}|(\D*\d){7,}\D*">
+      </label>
+      <label class="ask__check" data-for="oracion">
+        <input type="checkbox" name="compartir" value="si">
+        <span><b data-i18n="ask.share">You may share it with the church so we can pray together</b><small data-i18n="ask.share_note">If you leave this blank, only the pastor's family reads it.</small></span>
+      </label>
+      <input class="gf__hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="gf__captcha"></div>
+      <button class="btn solid" type="submit"><span data-i18n="ask.send">Send</span></button>
+      <p class="gf__err" role="alert" hidden><span data-i18n="ask.error">It did not go through. Your message is not lost:</span> <a href="mailto:iglesiabautistaved@gmail.com" data-i18n="ask.by_mail">send it from your email</a>.</p>
+      <p class="gf__legal"><span data-i18n="gf.legal">Your details are only used to answer you.</span> <a href="/privacidad/" data-i18n="notice.more">Privacy</a></p>
+
+      <div class="gf__thanks" role="status" tabindex="-1" hidden>
+        <svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg>
+        <h2><span data-i18n="gf.thanks">Thank you</span><span class="gf__who"></span>!</h2>
+        <p><span data-for="oracion" data-i18n="ask.ok_pray">We have your request and we will pray for you.</span><span data-for="visita" data-i18n="ask.ok_visit" hidden>We will write to you to agree on the day and time.</span><span data-for="evento pregunta" data-i18n="ask.ok_other" hidden>We have your message and will answer you soon.</span></p>
+        <a class="btn" href="/" data-i18n="ask.home">Back to the home page</a>
+      </div>
+    </form>
+  </div>
+</section>

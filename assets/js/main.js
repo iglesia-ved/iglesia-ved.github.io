@@ -1,5 +1,5 @@
 // ============================================================
-// MAIN — updates filter, lightbox, subscribe, analytics, contact form
+// MAIN — updates filter, photos, subscribe, analytics, forms
 // ============================================================
 
 (function () {
@@ -61,6 +61,7 @@
     sc.async = true;
     document.head.append(sc);
   }
+  const t = (k) => (I18N[document.documentElement.lang] || I18N.en)[k] || I18N.en[k];
   const token = (form) => form.querySelector("[name='cf-turnstile-response']")?.value || "";
   const resetCaptcha = (form) => { if (form.dataset.ts) turnstile.reset(form.dataset.ts); };
   // a plain form post (no custom headers) so Apps Script answers without a CORS preflight
@@ -85,7 +86,6 @@
 
   const gf = document.getElementById("giveFlow");
   if (gf) {
-    const t = (k) => (I18N[document.documentElement.lang] || I18N.en)[k] || I18N.en[k];
     // trip planner: the answers so far, as one sentence the visitor can read back
     const recap = () => {
       const pick = (n) => [...gf.querySelectorAll(`[name="${n}"]:checked`)].map((i) => i.nextElementSibling.textContent.trim());
@@ -229,15 +229,59 @@
     render();
   }
 
-  /* ---------- Photo lightbox ---------- */
+  /* ---------- Photos: on phones a gallery is a strip to swipe, with its position and arrows underneath ---------- */
+  // calls back with the index of the slide in view; returns a function that moves n slides
+  const strip = (track, onMove) => {
+    const slides = track.children;
+    const at = () => { // the slide whose middle is nearest to the middle of the strip
+      const mid = track.scrollLeft + track.clientWidth / 2;
+      const off = [...slides].map((s) => Math.abs(s.offsetLeft - track.offsetLeft + s.offsetWidth / 2 - mid));
+      return off.indexOf(Math.min(...off));
+    };
+    const go = (i, behavior = "smooth") => { const s = slides[Math.max(0, Math.min(i, slides.length - 1))]; if (s) track.scrollTo({ left: s.offsetLeft - track.offsetLeft - (track.clientWidth - s.offsetWidth) / 2, behavior }); };
+    track.addEventListener("scroll", () => onMove(at()), { passive: true });
+    return { at, go };
+  };
+  document.querySelectorAll(".gallery").forEach((g) => {
+    const n = g.children.length;
+    if (n < 2) return;
+    const bar = document.createElement("div");
+    bar.className = "gallery__bar" + (g.classList.contains("wrap") ? " wrap" : "");
+    bar.innerHTML = `<button type="button" aria-label="‹">‹</button><span></span><button type="button" aria-label="›">›</button>`;
+    const [prev, pos, next] = bar.children;
+    const show = (i) => { pos.textContent = `${i + 1} / ${n}`; bar.style.setProperty("--p", (i + 1) / n); prev.disabled = i === 0; next.disabled = i === n - 1; };
+    const s = strip(g, show);
+    prev.addEventListener("click", () => s.go(s.at() - 1));
+    next.addEventListener("click", () => s.go(s.at() + 1));
+    show(0);
+    g.after(bar);
+  });
+
+  /* ---------- Photo lightbox: opens on the photo tapped and swipes through the others of the same page ---------- */
   const lightbox = document.getElementById("lightbox");
+  const lbTrack = lightbox?.querySelector(".lightbox__track");
+  let lbPhotos = [];
+  const lbShow = (i) => {
+    const d = lbPhotos[i]?.dataset;
+    if (!d) return;
+    lightbox.querySelector("p").textContent = (document.documentElement.lang === "es" && d.captionEs) || d.caption || "";
+    lightbox.querySelector("nav span").textContent = `${i + 1} / ${lbPhotos.length}`;
+  };
+  const lb = lightbox && strip(lbTrack, lbShow);
   document.addEventListener("click", (e) => {
+    const step = e.target.closest("#lightbox [data-step]");
+    if (step) return lb.go(lb.at() + Number(step.dataset.step));
     if (e.target.closest("#lightbox")) return lightbox.close();
     if (!e.target.matches("[data-zoom]")) return;
-    lightbox.firstElementChild.src = e.target.dataset.zoom || e.target.src;
-    lightbox.lastElementChild.textContent = (document.documentElement.lang === "es" && e.target.dataset.captionEs) || e.target.dataset.caption || "";
+    lbPhotos = [...(e.target.closest(".post, .gallery") || e.target.parentElement).querySelectorAll("[data-zoom]")].filter((p) => p.offsetParent);
+    const i = lbPhotos.indexOf(e.target);
+    lbTrack.replaceChildren(...lbPhotos.map((p, k) => Object.assign(new Image(), { loading: Math.abs(k - i) < 2 ? "eager" : "lazy", alt: p.alt, src: p.dataset.zoom || p.src })));
+    lightbox.classList.toggle("is-single", lbPhotos.length < 2);
     lightbox.showModal();
+    lb.go(i, "instant");
+    lbShow(i);
   });
+  lightbox?.addEventListener("keydown", (e) => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); lb.go(lb.at() + d); } });
 
   /* ---------- Subscribe + analytics. Both IDs are public by design; the keys stay in the private repo. ---------- */
   const ANALYTICS_ID = "525c73d1-9c99-4be5-af16-321fc4eefe73"; // Umami website id; while empty, nothing is loaded
@@ -296,22 +340,48 @@
     document.querySelectorAll("video").forEach((v) => v.addEventListener("play", () => window.umami?.track("video", { src: v.src.split("/").pop() }), { once: true }));
   }
 
-  /* ---------- Contact form -> mailto fallback (static site, no backend) ---------- */
-  const form = document.getElementById("contactForm");
-  if (form) {
-    form.addEventListener("submit", function (e) {
+  /* ---------- /escribenos/: prayer, home visit, sign-up or question. If it cannot be sent, the same text is offered as an email ---------- */
+  const ask = document.getElementById("askForm");
+  if (ask) {
+    const want = [...ask.para].find((r) => r.value === new URLSearchParams(location.search).get("para"));
+    if (want) want.checked = true;
+    const sync = () => {
+      const kind = ask.para.value;
+      ask.querySelectorAll("[data-for]").forEach((el) => { el.hidden = !el.dataset.for.split(" ").includes(kind); });
+      ask.lugar.required = kind === "visita";
+      ask.mensaje.required = kind !== "visita";
+      ask.nombre.required = ask.contacto.required = kind !== "oracion";
+    };
+    sync();
+    ask.addEventListener("change", sync);
+    captcha(ask, ".gf__captcha");
+    ask.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const name = document.getElementById("f_name").value.trim();
-      const email = document.getElementById("f_email").value.trim();
-      const country = document.getElementById("f_country").value.trim();
-      const reason = document.getElementById("f_reason").value;
-      const message = document.getElementById("f_msg").value.trim();
-
-      const subject = encodeURIComponent(`[VED/EPYL website] ${reason} — ${name}`);
-      const body = encodeURIComponent(
-        `Name: ${name}\nEmail: ${email}\nCountry: ${country}\nReason: ${reason}\n\nMessage:\n${message}`
-      );
-      window.location.href = `mailto:iglesiabautistaved@gmail.com?subject=${subject}&body=${body}`;
+      const btn = ask.querySelector("button[type=submit]"), label = btn.firstElementChild, err = ask.querySelector(".gf__err");
+      const fields = Object.fromEntries(new FormData(ask));
+      if (fields.para !== "visita") delete fields.lugar;
+      if (fields.para !== "oracion") delete fields.compartir;
+      err.hidden = true;
+      btn.disabled = true;
+      label.textContent = t("ask.sending");
+      try {
+        await send({ ...fields, type: "pedido", lang: document.documentElement.lang });
+        const box = ask.querySelector(".gf__thanks"), name = fields.nombre.trim().split(" ")[0];
+        box.querySelector(".gf__who").textContent = name ? ", " + name : "";
+        ask.classList.add("is-thanked");
+        box.hidden = false;
+        box.focus({ preventScroll: true });
+        scrollTo({ top: 0, behavior: "smooth" });
+        window.umami?.track("ask", { para: fields.para });
+      } catch (x) {
+        const kind = ask.querySelector("[name=para]:checked + span").textContent;
+        const body = [fields.mensaje, fields.lugar, fields.nombre, fields.contacto, fields.compartir && t("ask.share")].filter(Boolean).join("\n");
+        err.querySelector("a").href = `mailto:iglesiabautistaved@gmail.com?subject=${encodeURIComponent(kind)}&body=${encodeURIComponent(body)}`;
+        err.hidden = false;
+        btn.disabled = false;
+        label.textContent = t("ask.send");
+        resetCaptcha(ask);
+      }
     });
   }
 })();

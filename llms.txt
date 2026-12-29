@@ -14,6 +14,7 @@ sitemap: false
 - [Agenda]({{ site.url }}/agenda/): capacitaciones, escuelas bíblicas de vacaciones y viajes del año.
 - [Novedades]({{ site.url }}/updates/): informes del campo.
 - [Archivo desde 2011]({{ site.url }}/archivo/): cartas y reflexiones desde 2010.
+- [Escríbenos]({{ site.url }}/escribenos/): pedir oración, una visita a casa, inscribirse o preguntar.
 - [Apoyar y venir a servir]({{ site.url }}/give/): cómo ofrendar, orar o viajar a servir.
 
 ## Contacto
