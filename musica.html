@@ -1,20 +1,18 @@
 ---
 layout: default
-title: Music classes
-title_es: Clases de música
+title: Clases de música
 seo_title: "Clases de música en San Jerónimo, Cusco: piano, guitarra y violín"
 permalink: /musica/
 image: /assets/img/musica/clases-de-musica-cusco.jpg
 description: "Clases de piano, guitarra y violín para jóvenes en San Jerónimo, Cusco. Sábados a las 4 p. m., S/ 10 por clase. Trae tu guitarra o violín; el piano está en la iglesia."
 no_subscribe: true
-no_pill: true
 ---
 {%- assign w = site.data.church.week[1] -%}
 <style>
 .mus { color:var(--paper); background:var(--ved-green); }
 .mus__hero { position:relative; overflow:hidden; }
 .mus__hero > img { position:absolute; right:0; bottom:0; width:66%; max-width:1000px; height:auto; -webkit-mask-image:linear-gradient(90deg,transparent,#000 13%),linear-gradient(transparent,#000 24%); mask-image:linear-gradient(90deg,transparent,#000 13%),linear-gradient(transparent,#000 24%); -webkit-mask-composite:source-in; mask-composite:intersect; }
-.mus__hero > .wrap { position:relative; padding-block:150px 64px; }
+.mus__hero > .wrap { position:relative; padding-block:clamp(64px,9vw,110px) 64px; }
 .mus h1 { margin:0; font:300 clamp(60px,8.6vw,132px)/.9 var(--font-display); letter-spacing:-.04em; }
 .mus h1 small { display:block; margin-bottom:22px; font:600 clamp(16px,1.5vw,19px)/1.4 var(--font-grotesk); letter-spacing:0; }
 .mus h1 span { display:block; max-width:min-content; }
@@ -27,7 +25,7 @@ no_pill: true
 .mus__go { display:flex; flex-wrap:wrap; gap:12px; }
 .mus .btn { justify-content:center; min-height:52px; border-color:rgb(248 245 240/.5); color:var(--paper); }
 .mus .btn:hover { background:var(--paper); color:var(--ink); }
-.mus .btn.is-main { background:var(--accent); border-color:var(--accent); color:#fff; }
+.mus .btn.is-main { background:var(--accent); border-color:var(--accent); color:var(--on-accent); }
 .mus__kinds { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; padding-block:14px var(--m-l); }
 .mus__kinds a { position:relative; display:flex; flex-direction:column; align-items:start; justify-content:end; gap:10px; aspect-ratio:1; padding:22px 24px; border-radius:22px; overflow:hidden; color:#fff; text-decoration:none; font-weight:600; }
 .mus__kinds img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .7s var(--ease); }
@@ -39,10 +37,10 @@ no_pill: true
 .mus__end { display:flex; flex-wrap:wrap; gap:12px; align-items:center; padding-block:var(--m-l) var(--m-xl); }
 .mus__end > a:last-child { margin-left:auto; color:inherit; text-decoration:underline; text-underline-offset:5px; }
 @media (max-width:860px) {
-  .mus__hero > .wrap { padding-block:140px calc(66.7vw - 6px); }
+  .mus__hero > .wrap { padding-block:44px calc(66.7vw - 6px); }
   .mus__hero > img { width:100%; max-width:none; -webkit-mask-image:linear-gradient(transparent,#000 26%); mask-image:linear-gradient(transparent,#000 26%); }
   .mus h1 { font-size:clamp(64px,20vw,112px); }
-  .mus__kinds { grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:min(78%,360px); gap:10px; margin-inline:calc(50% - 50vw); padding-inline:20px; scroll-padding-inline:20px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; overscroll-behavior-x:contain; }
+  .mus__kinds { grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:min(78%,360px); gap:10px; margin-inline:calc(var(--side)*-1); padding-inline:var(--side); scroll-padding-inline:var(--side); overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; overscroll-behavior-x:contain; }
   .mus__kinds::-webkit-scrollbar { display:none; }
   .mus__kinds a { scroll-snap-align:start; }
 }
@@ -53,29 +51,29 @@ no_pill: true
   <header class="mus__hero">
     <img src="/assets/img/musica/clases-de-musica-cusco.jpg" alt="" width="1556" height="1038">
     <div class="wrap">
-      <h1><small data-i18n="mus.title">Music classes for young people</small><span data-i18n="mus.list">Piano, guitar, violin</span></h1>
+      <h1><small data-i18n="mus.title">Clases de música para jóvenes</small><span data-i18n="mus.list">Piano, guitarra, violín</span></h1>
       <dl>
-        <div><dt data-i18n="mus.when">When</dt><dd>{% capture d %}{% include tx.html o=w f="day" %}{% endcapture %}<span class="mus__day">{{ d | strip }}</span>, <time>{{ w.opens }}</time></dd></div>
-        <div><dt data-i18n="mus.cost">Cost</dt><dd>{{ w.price }} <span data-i18n="mus.per">per class</span></dd></div>
-        <div><dt data-i18n="mus.bring">What to bring</dt><dd><span data-i18n="mus.bring_v">Your guitar or violin</span><small data-i18n="mus.piano_note">For piano, you use the one at church</small></dd></div>
+        <div><dt data-i18n="mus.when">Cuándo</dt><dd>{% capture d %}{% include tx.html o=w f="day" %}{% endcapture %}<span class="mus__day">{{ d | strip }}</span>, <time>{{ w.opens }}</time></dd></div>
+        <div><dt data-i18n="mus.cost">Costo</dt><dd>{{ w.price }} <span data-i18n="mus.per">por clase</span></dd></div>
+        <div><dt data-i18n="mus.bring">Qué traer</dt><dd><span data-i18n="mus.bring_v">Tu guitarra o violín</span><small data-i18n="mus.piano_note">Para piano, usas el de la iglesia</small></dd></div>
       </dl>
       <div class="mus__go">
-        <a class="btn is-main" href="/escribenos/?para=evento&amp;mensaje={{ 'Clases de música' | url_encode }}" data-i18n="mus.signup">Sign up</a>
-        <a class="btn" href="#llegar" data-i18n="way.title">How to get here</a>
+        <a class="btn is-main" href="/escribenos/?para=evento&amp;mensaje={{ 'Clases de música' | url_encode }}" data-i18n="mus.signup">Inscribirme</a>
+        <a class="btn" href="#llegar" data-i18n="way.title">Cómo llegar</a>
       </div>
     </div>
   </header>
   <div class="wrap">
     <div class="mus__kinds">
-      <a href="/escribenos/?para=evento&amp;mensaje={{ 'Clases de música: piano' | url_encode }}"><img src="/assets/img/musica/piano.jpg" alt="" loading="lazy"><b data-i18n="mus.piano">Piano</b><span data-i18n="mus.signup">Sign up</span></a>
-      <a href="/escribenos/?para=evento&amp;mensaje={{ 'Clases de música: guitarra' | url_encode }}"><img src="/assets/img/musica/guitarra.jpg" alt="" loading="lazy"><b data-i18n="mus.guitar">Guitar</b><span data-i18n="mus.signup">Sign up</span></a>
-      <a href="/escribenos/?para=evento&amp;mensaje={{ 'Clases de música: violín' | url_encode }}"><img src="/assets/img/musica/violin.jpg" alt="" loading="lazy"><b data-i18n="mus.violin">Violin</b><span data-i18n="mus.signup">Sign up</span></a>
+      <a href="/escribenos/?para=evento&amp;mensaje={{ 'Clases de música: piano' | url_encode }}"><img src="/assets/img/musica/piano.jpg" alt="" loading="lazy"><b data-i18n="mus.piano">Piano</b><span data-i18n="mus.signup">Inscribirme</span></a>
+      <a href="/escribenos/?para=evento&amp;mensaje={{ 'Clases de música: guitarra' | url_encode }}"><img src="/assets/img/musica/guitarra.jpg" alt="" loading="lazy"><b data-i18n="mus.guitar">Guitarra</b><span data-i18n="mus.signup">Inscribirme</span></a>
+      <a href="/escribenos/?para=evento&amp;mensaje={{ 'Clases de música: violín' | url_encode }}"><img src="/assets/img/musica/violin.jpg" alt="" loading="lazy"><b data-i18n="mus.violin">Violín</b><span data-i18n="mus.signup">Inscribirme</span></a>
     </div>
     {% include croquis.html %}
     <div class="mus__end">
-      <a class="btn" href="https://wa.me/?text={{ 'Clases de piano, guitarra y violín en San Jerónimo, Cusco. Sábados 4 p. m., S/ 10 por clase: ' | append: site.url | append: '/musica/' | url_encode | replace: '+', '%20' }}" data-i18n="mus.share">Share on WhatsApp</a>
-      <a class="btn" href="/assets/img/musica/flyer-clases-de-musica.jpg" download data-i18n="mus.flyer">Download the flyer</a>
-      <a href="/updates/instrumentos-en-las-manos-del-creador/" data-i18n="mus.story">Meet the young people who are learning</a>
+      <a class="btn" href="https://wa.me/?text={{ 'Clases de piano, guitarra y violín en San Jerónimo, Cusco. Sábados 4 p. m., S/ 10 por clase: ' | append: site.url | append: '/musica/' | url_encode | replace: '+', '%20' }}" data-i18n="mus.share">Compartir por WhatsApp</a>
+      <a class="btn" href="/assets/img/musica/flyer-clases-de-musica.jpg" download data-i18n="mus.flyer">Descargar el flyer</a>
+      <a href="/updates/instrumentos-en-las-manos-del-creador/" data-i18n="mus.story">Conoce a los jóvenes que ya aprenden</a>
     </div>
   </div>
 </div>

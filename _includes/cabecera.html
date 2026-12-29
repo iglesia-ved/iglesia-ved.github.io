@@ -1,0 +1,17 @@
+{%- comment -%} Top of every page: next service, languages and menu. "home" = the home page, which has its own sections (and is only in Spanish). {%- endcomment -%}
+{%- assign culto = site.data.church.services[0] -%}
+<div class="topbar"><div class="wrap">
+  <span><span class="topbar__more">{% include tx.html o=culto f="name" %}: </span><b>{% include tx.html o=culto f="day" %} {{ culto.opens }}</b><span class="topbar__more"> · {{ site.data.church.locality }}</span></span>
+  <div class="lang" role="group" aria-label="Idioma"><button type="button" data-lang="es" aria-label="Español" aria-current="true">ES</button><button type="button" data-lang="en" aria-label="English">EN</button><button type="button" data-lang="fr" aria-label="Français">FR</button><button type="button" data-lang="de" aria-label="Deutsch">DE</button></div>
+</div></div>
+
+<header class="nav"><div class="wrap">
+  <a class="brand" href="/"><img src="/assets/img/logos/logo-ved-verde-156.webp" alt="" width="36" height="36"><span>Iglesia VED<small>Vida en Dios · Cusco</small></span></a>
+  <nav aria-label="Secciones">
+    <a href="/church/"{% if page.url == "/church/" %} aria-current="page"{% endif %} data-i18n="nav.about">Nosotros</a>
+    <a href="/musica/"{% if page.url == "/musica/" %} aria-current="page"{% endif %} data-i18n="nav.music">Música</a>
+    <a href="/updates/"{% if page.url contains "/updates/" %} aria-current="page"{% endif %} data-i18n="nav.blog">Noticias</a>
+    <a href="/give/"{% if page.url == "/give/" %} aria-current="page"{% endif %} data-i18n="nav.support">Ofrendar</a>
+  </nav>
+  <a class="btn btn--accent" href="{% if include.home %}#domingo{% else %}/church/#visit{% endif %}" data-i18n="nav.plan">Planea tu visita</a>
+</div></header>

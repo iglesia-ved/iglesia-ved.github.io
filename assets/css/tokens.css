@@ -1,67 +1,4 @@
-/* Fonts live on this site (no request to Google): Fraunces for headings, Inter for text. Licenses in assets/fonts. */
-@font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('/assets/fonts/fraunces-latin-opsz-normal.woff2') format('woff2-variations'); }
-@font-face { font-family: 'Fraunces'; font-style: italic; font-weight: 100 900; font-display: swap; src: url('/assets/fonts/fraunces-latin-opsz-italic.woff2') format('woff2-variations'); }
-@font-face { font-family: 'Inter'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('/assets/fonts/inter-latin-wght-normal.woff2') format('woff2-variations'); }
-
-/* ============================================================
-   LUJO EDITORIAL WEB — tokens
-   Adaptado de la skill lujo-editorial-web (paper/ink/accent)
-   a la identidad de la Iglesia VED (verde profundo + bermellón)
-   ============================================================ */
-
-:root {
-  --paper: #F8F5F0;
-  --paper-2: #EDE8E0;
-  --ink: #0A0A0A;
-  --ink-soft: #1A1A1A;
-  --stone: #66625D;
-  --stone-light: #B8B5B0;
-  --line: #E8E2D9;
-  --line-dark: rgba(248, 245, 240, 0.15);
-
-  --accent: #C1401F;       /* bermellón atenuado, un solo acento */
-  --gold: #C9A86A;         /* oro viejo, uso mínimo */
-  --ved-green: #1F3A2E;    /* verde del sello VED, para el hero/footer */
-  --ved-green-soft: #2B4E3D;
-
-  --m-xs: 8px; --m-s: 16px; --m-m: 24px; --m-l: 48px; --m-xl: 80px; --m-2xl: 120px;
-
-  --font-display: 'Fraunces', 'Playfair Display', serif;
-  --font-grotesk: 'Inter', 'Satoshi', sans-serif;
-  --font-mono: var(--font-grotesk); /* the monospace labels read as dated; one sans for all UI text */
-  --r: 16px;
-
-  --ease: cubic-bezier(.16,.84,.44,1);
-}
-@media (max-width: 700px) { :root { --m-l: 36px; --m-xl: 56px; --m-2xl: 72px; } }
-
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 88px; }
-@media (max-width: 900px) { html { scroll-padding-top: 112px; } }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-
-body {
-  margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--font-grotesk);
-  -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
-}
-
-img { max-width: 100%; display: block; }
-
-a { color: inherit; text-decoration: none; }
-a, button, [data-zoom] { -webkit-tap-highlight-color: transparent; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-
-.wrap {
-  max-width: 1320px;
-  margin: 0 auto;
-  padding-inline: clamp(20px, 5vw, 48px);
-}
-
-section { padding-block: clamp(56px, 12vw, 120px); position: relative; }
+/* Text styles of the inner pages. Colours, fonts and buttons are in marco.css. */
 
 /* ---------- Type scale ---------- */
 
@@ -91,13 +28,6 @@ section { padding-block: clamp(56px, 12vw, 120px); position: relative; }
 
 .accent { color: var(--accent); font-style: italic; }
 
-.label {
-  font-family: var(--font-grotesk);
-  font-weight: 700;
-  font-size: 14px;
-  color: var(--stone);
-}
-
 .label.on-dark { color: var(--stone-light); }
 
 .body-text {
@@ -124,37 +54,6 @@ section { padding-block: clamp(56px, 12vw, 120px); position: relative; }
   pointer-events: none;
   user-select: none;
 }
-
-/* ---------- Buttons ---------- */
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-grotesk);
-  font-weight: 600;
-  font-size: 15px;
-  min-height: 48px;
-  padding: 12px 26px;
-  border: 1px solid var(--ink);
-  border-radius: 99px;
-  background: transparent;
-  color: var(--ink);
-  cursor: pointer;
-  transition: background .25s, color .25s, border-color .25s, transform .15s;
-  white-space: nowrap;
-}
-.btn:active, .gf__opts label:active span { transform: scale(.97); filter: brightness(.92); }
-.btn:hover { background: var(--ink); color: var(--paper); }
-
-.btn.solid { background: var(--ved-green); border-color: var(--ved-green); color: var(--paper); }
-.btn.solid:hover { background: var(--accent); border-color: var(--accent); color: var(--paper); }
-
-.btn.on-dark { border-color: var(--line-dark); color: var(--paper); }
-.btn.on-dark:hover { background: var(--paper); color: var(--ink); }
-
-.btn.accent-btn { border-color: var(--accent); color: var(--accent); }
-.btn.accent-btn:hover { background: var(--accent); color: var(--paper); }
 
 /* ---------- Furniture (masthead style chrome) ---------- */
 
@@ -209,10 +108,6 @@ hr.rule {
 .i18n-pending body { visibility: hidden; animation: i18n-failsafe 0s 1.5s forwards; }
 @keyframes i18n-failsafe { to { visibility: visible; } }
 html:not([lang="es"]) .l-es, html[lang="es"] .l-en { display: none; }
-/* titles and excerpts in four languages */
-.t-es, .t-de, .t-fr { display: none; }
-html[lang="es"] .t-en, html[lang="de"] .t-en, html[lang="fr"] .t-en { display: none; }
-html[lang="es"] .t-es, html[lang="de"] .t-de, html[lang="fr"] .t-fr { display: inline; }
 /* blocks written in all four languages */
 .l4.l-de, .l4.l-fr { display: none; }
 html[lang="de"] .l4.l-de, html[lang="fr"] .l4.l-fr { display: block; }

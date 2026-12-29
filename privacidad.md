@@ -1,12 +1,11 @@
 ---
 layout: default
 seo_title: "Privacidad"
-title: Privacy
+title: Privacidad
 title_key: privacy.title
 permalink: /privacidad/
 description: "Política de privacidad del sitio de la Iglesia Bautista VED y el ministerio EPYL. Privacy policy."
 no_subscribe: true
-no_pill: true
 ---
 <section class="ask-page">
   <div class="wrap legal">

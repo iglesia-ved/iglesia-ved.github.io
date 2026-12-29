@@ -14,6 +14,7 @@ image: /assets/img/posts/2026-11-ved-church/ved-church-cusco-2026-01.jpg
 {% include head-seo.html %}
 <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/marco.css?v={{ site.time | date: "%s" }}">
 <link rel="stylesheet" href="/assets/css/iglesia.css?v={{ site.time | date: "%s" }}">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -23,13 +24,7 @@ image: /assets/img/posts/2026-11-ved-church/ved-church-cusco-2026-01.jpg
 </head>
 <body>
 
-<div class="topbar">Domingos en {{ ch.locality }} · <b>{{ sv.name_es }} {{ sv.opens }}</b></div>
-
-<header class="nav"><div class="wrap">
-  <a class="brand" href="/"><img src="/assets/img/logos/logo-ved-verde-156.webp" alt="" width="36" height="36"><span>Iglesia VED<small>Vida en Dios · Cusco</small></span></a>
-  <nav aria-label="Secciones"><a href="/church/">Nosotros</a><a href="/musica/">Música</a><a href="/updates/">Noticias</a><a href="/give/">Ofrendar</a></nav>
-  <a class="btn btn--accent" href="#domingo">Planea tu visita</a>
-</div></header>
+{% include cabecera.html home=true %}
 
 <section class="hero" style="padding:0"><div class="wrap">
   <span class="eyebrow">Iglesia Bautista VED · Vida en Dios</span>
@@ -59,7 +54,7 @@ image: /assets/img/posts/2026-11-ved-church/ved-church-cusco-2026-01.jpg
 
 {%- assign oracion = ch.week[0] -%}{%- assign musica = ch.week[1] %}
 <section id="semana" style="padding-bottom:0"><div class="wrap week">
-  <article class="wk">
+  <article class="wk wk--pray">
     <span class="label">{{ oracion.day_es | capitalize }}</span><b>{{ oracion.opens }}</b>
     <h3>{{ oracion.name_es }}</h3>
     <div class="row"><a class="chip" href="/escribenos/?para=oracion">Deja tu petición</a><a class="chip" href="#llegar">Cómo llegar</a></div>
@@ -72,7 +67,7 @@ image: /assets/img/posts/2026-11-ved-church/ved-church-cusco-2026-01.jpg
   </article>
 </div></section>
 
-<section style="padding-bottom:0"><div class="wrap">{% include croquis.html es=true %}</div></section>
+<section style="padding-bottom:0"><div class="wrap">{% include croquis.html %}</div></section>
 
 <section id="historia"><div class="wrap split">
   <img src="/assets/img/posts/2026-11-ved-church/ved-church-cusco-2026-02.s.jpg" alt="La congregación de VED en su local" loading="lazy">
@@ -126,19 +121,7 @@ image: /assets/img/posts/2026-11-ved-church/ved-church-cusco-2026-01.jpg
   <a class="btn btn--accent" href="/escribenos/?para=oracion">Pide oración</a>
 </div></section>
 
-<section class="close" id="cierre"><div class="wrap">
-  <h2>Ven y <em>ve</em>.<br>Te esperamos.</h2>
-  <div class="grid">
-    <div><div class="label">Cuándo</div>{% for s in ch.services %}{{ s.name_es }}: {{ s.day_es }}, {{ s.opens }} a {{ s.closes }}{% endfor %}<br>{{ oracion.name_es }}: {{ oracion.day_es }}, {{ oracion.opens }}<br><a style="text-decoration:underline" href="/musica/">Clases de música</a>: {{ musica.day_es }}, {{ musica.opens }}</div>
-    <div><div class="label">Dónde</div>{{ ch.locality }}, {{ ch.region }}, cerca de la {{ ch.landmark }}<br><a style="text-decoration:underline" href="{{ ch.map }}" target="_blank" rel="noopener">Abrir en Google Maps</a></div>
-    <div><div class="label">Escríbenos</div><a style="text-decoration:underline" href="/escribenos/">Oración, visitas y preguntas</a><br><a href="mailto:iglesiabautistaved@gmail.com">iglesiabautistaved@gmail.com</a>{% if site.instagram != "" %}<br><a style="text-decoration:underline" href="https://www.instagram.com/{{ site.instagram }}/" target="_blank" rel="noopener">Instagram</a>{% endif %}</div>
-  </div>
-  <div class="epyl"><span>Ministerios hermanos</span><span><a href="{{ site.epyl_url }}/"><b>EPYL ↗</b></a> &nbsp;·&nbsp; <a href="{{ site.epyl_url }}/jovenes/"><b>EPYL for Youngs ↗</b></a></span></div>
-  <div class="sign">Sirviendo al Maestro en Cusco</div>
-  <p style="margin-top:28px;font-size:13px;opacity:.7"><a href="/privacidad/">Privacidad</a> · <a href="/give/">Ofrendar</a> · <a href="/updates/">Noticias</a></p>
-</div></section>
-
-<nav class="sticky" aria-label="Accesos"><a href="#domingo">Este domingo</a><a href="#llegar">Cómo llegar</a><a href="/escribenos/?para=oracion">Oración</a></nav>
+{% include pie.html home=true %}
 
 <script>
 (function () {
@@ -152,9 +135,9 @@ image: /assets/img/posts/2026-11-ved-church/ved-church-cusco-2026-01.jpg
   if (ev && ev.dataset.end < now.toISOString().slice(0, 10)) ev.hidden = true;
 
   // this page is in Spanish; the church page also speaks English, German and French
-  var lang = navigator.language.slice(0, 2); try { lang = localStorage.ved_lang || lang; } catch (e) {}
-  var other = { en: "About the church, in English", de: "Über die Gemeinde, auf Deutsch", fr: "L’église, en français" }[lang];
-  if (other) document.querySelector(".topbar").innerHTML = '<a href="/church/" lang="' + lang + '"><b>' + other + ' ›</b></a>';
+  document.querySelectorAll("[data-lang]").forEach(function (b) {
+    b.addEventListener("click", function () { try { localStorage.ved_lang = b.dataset.lang; } catch (e) {} if (b.dataset.lang !== "es") location.href = "/church/"; });
+  });
 
   // the bar marks the section on screen
   var links = document.querySelectorAll('.sticky a[href^="#"]');

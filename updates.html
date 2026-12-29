@@ -1,24 +1,25 @@
 ---
 layout: default
-seo_title: "Novedades del campo en Cusco y los Andes del Perú"
-title: Updates from the field
+seo_title: "Noticias de la Iglesia Bautista VED en Cusco"
+title: Lo que Dios está haciendo en VED
 title_key: blog.title
-eyebrow: Field Notes
-eyebrow_key: blog.eyebrow
+eyebrow: Noticias de la iglesia
+eyebrow_key: blog.intro
 permalink: /updates/
-hero: assets/img/posts/2026-11-desaguadero/peru-highlands-titicaca-2026-01.jpg
-image: /assets/img/posts/2026-11-desaguadero/peru-highlands-titicaca-2026-01.jpg
-description: "Informes del campo, reflexiones y noticias del ministerio EPYL y la iglesia VED en los Andes del Perú. Field reports from Peru."
+hero: assets/img/fotos/foto-14.jpg
+image: /assets/img/fotos/foto-14.jpg
+description: "Noticias y reflexiones de la Iglesia Bautista VED en San Jerónimo, Cusco. News from VED church in Cusco, Peru."
 ---
 <section>
   <div class="wrap">
-    <p class="body-text" data-i18n="blog.intro">News from the church.</p>
+    {%- assign iglesia = site.posts | where: "kind", "Church" %}{% assign evangelio = site.posts | where: "kind", "Gospel" %}{% assign recent = iglesia | concat: evangelio | sort: "date" | reverse %}
     <div class="blog-filter" id="blogFilter">
-      <button class="chip" data-kind="" aria-pressed="true" data-i18n="blog.all">All</button>
-      {% assign iglesia = site.posts | where: "kind", "Church" %}{% assign evangelio = site.posts | where: "kind", "Gospel" %}{% assign recent = iglesia | concat: evangelio | sort: "date" | reverse %}{% assign kinds = recent | map: "kind" | uniq %}{% for k in kinds %}<button class="chip" data-kind="{{ k }}" aria-pressed="false" data-i18n="kind.{{ k }}">{{ k }}</button>{% endfor %}
+      <button class="chip" data-kind="" aria-pressed="true" data-i18n="blog.all">Todas</button>
+      <button class="chip" data-kind="Church" aria-pressed="false" data-i18n="kind.Church">Iglesia</button>
+      <button class="chip" data-kind="Gospel" aria-pressed="false" data-i18n="kind.Gospel">Evangelio</button>
     </div>
-    <p><a class="back" href="{{ site.epyl_url }}/updates/" data-i18n="blog.epyl">Letters from the EPYL ministry</a></p>
     <div class="cards" id="blogGrid">{% for post in recent %}{% include post-card.html %}{% endfor %}</div>
-    <p class="more"><button class="btn" id="blogMore" type="button" data-i18n="blog.more">Show more</button></p>
+    <p class="more"><button class="btn" id="blogMore" type="button" data-i18n="blog.more">Ver más</button></p>
+    <p class="aside"><a href="{{ site.epyl_url }}/updates/" data-i18n="blog.epyl">Cartas del ministerio EPYL</a></p>
   </div>
 </section>

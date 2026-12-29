@@ -11,8 +11,8 @@
   .croquis input { position:absolute; inset:0; margin:0; opacity:0; cursor:pointer; }
   .croquis label:has(:checked) { background:#F8F5F0; color:#16291F; }
   .croquis label:has(:focus-visible) { outline:3px solid #E9C37A; outline-offset:2px; }
-  .croquis__go { display:flex; align-items:center; justify-content:center; gap:12px; min-height:60px; margin-top:10px; padding:10px 24px; border-radius:99px; background:#C1401F; color:#fff !important; font-weight:600; font-size:17px; line-height:1.2; text-decoration:none !important; transition:background .2s, transform .2s; }
-  .croquis__go:hover { background:#A93416; transform:translateY(-1px); }
+  .croquis__go { display:flex; align-items:center; justify-content:center; gap:12px; min-height:60px; margin-top:10px; padding:10px 24px; border-radius:99px; background:var(--accent); color:var(--on-accent) !important; font-weight:600; font-size:17px; line-height:1.2; text-decoration:none !important; transition:background .2s, transform .2s; }
+  .croquis__go:hover { background:color-mix(in srgb, var(--accent) 86%, #000); transform:translateY(-1px); }
   .croquis__go small { display:block; font-weight:400; font-size:13px; opacity:.85; }
   .croquis__map { position:relative; overflow:hidden; aspect-ratio:1200/925; background:#1a3227; }
   .croquis__zoom { position:absolute; inset:0; transform-origin:0 0; --z:1; transition:transform .9s cubic-bezier(.16,.84,.44,1); }
@@ -27,9 +27,9 @@
   .croquis__pin::before { content:""; width:18px; height:18px; border-radius:50%; background:#F8F5F0; border:5px solid #16291F; }
   .croquis__pin span { padding:5px 11px; border-radius:99px; background:#16291F; }
   .croquis__pin--ved { transform:translate(-50%,-26px) scale(calc(1/var(--z))); transform-origin:50% 26px; font-size:15px; }
-  .croquis__pin--ved::before { grid-area:1/1; width:52px; height:52px; background:#C1401F; border:0; animation:croquis-pulse 2.4s ease-out infinite; }
+  .croquis__pin--ved::before { grid-area:1/1; width:52px; height:52px; background:var(--accent); border:0; animation:croquis-pulse 2.4s ease-out infinite; }
   .croquis__pin--ved img { grid-area:1/1; position:relative; width:52px; height:52px; padding:5px; border-radius:50%; background:#F8F5F0; }
-  .croquis__pin--ved span { background:#C1401F; color:#fff; }
+  .croquis__pin--ved span { background:var(--accent); color:var(--on-accent); }
   .croquis__pin--plaza { transform:translate(-50%,calc(9px - 100%)); }
   .croquis__pin--plaza::before { order:1; }
   .croquis:has([value=derrama]:checked) .croquis__pin--plaza { opacity:0; }
@@ -49,11 +49,11 @@
   @media (prefers-reduced-motion:reduce) { .croquis *, .croquis *::before { animation:none !important; transition:none !important; } }
   </style>
   <div class="croquis__side">
-    <h2 data-i18n="way.title">{% if include.es %}Cómo llegar{% else %}How to get here{% endif %}</h2>
-    <p>{{ ch.locality }}, {{ ch.region }}. <span data-i18n="visit.landmark">{% if include.es %}Cerca de la {{ ch.landmark }}{% else %}Near the {{ ch.landmark }}{% endif %}</span></p>
-    <label><input type="radio" name="desde" value="derrama" checked><span data-i18n="way.derrama">{% if include.es %}Desde la Derrama Magisterial{% else %}From the Derrama Magisterial{% endif %}</span><small data-i18n="way.derrama_t">{% if include.es %}Unos 6 minutos a pie{% else %}About 6 minutes on foot{% endif %}</small></label>
-    <label><input type="radio" name="desde" value="plaza"><span data-i18n="way.plaza">{% if include.es %}Desde la plaza de San Jerónimo{% else %}From the San Jerónimo main square{% endif %}</span><small data-i18n="way.plaza_t">{% if include.es %}Unos 17 minutos a pie{% else %}About 17 minutes on foot{% endif %}</small></label>
-    <a class="croquis__go" href="{{ ch.map }}" target="_blank" rel="noopener"><svg width="22" height="26" viewBox="0 0 22 26" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M11 0a11 11 0 0 1 11 11c0 7.5-11 15-11 15S0 18.5 0 11A11 11 0 0 1 11 0Zm0 6.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Z"/></svg><span><span data-i18n="way.open">{% if include.es %}Abrir ubicación exacta{% else %}Open exact location{% endif %}</span><small>Google Maps</small></span></a>
+    <h2 data-i18n="way.title">Cómo llegar</h2>
+    <p>{{ ch.locality }}, {{ ch.region }}. <span data-i18n="visit.landmark">Cerca de la Derrama Magisterial</span></p>
+    <label><input type="radio" name="desde" value="derrama" checked><span data-i18n="way.derrama">Desde la Derrama Magisterial</span><small data-i18n="way.derrama_t">Unos 6 minutos a pie</small></label>
+    <label><input type="radio" name="desde" value="plaza"><span data-i18n="way.plaza">Desde la plaza de San Jerónimo</span><small data-i18n="way.plaza_t">Unos 17 minutos a pie</small></label>
+    <a class="croquis__go" href="{{ ch.map }}" target="_blank" rel="noopener"><svg width="22" height="26" viewBox="0 0 22 26" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M11 0a11 11 0 0 1 11 11c0 7.5-11 15-11 15S0 18.5 0 11A11 11 0 0 1 11 0Zm0 6.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Z"/></svg><span><span data-i18n="way.open">Abrir ubicación exacta</span><small>Google Maps</small></span></a>
   </div>
   <div class="croquis__map">
     <div class="croquis__zoom">

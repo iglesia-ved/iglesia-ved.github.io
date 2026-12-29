@@ -1,21 +1,14 @@
-<section id="subscribe" class="ved noise">
+<section id="subscribe">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="label on-dark" data-i18n="subscribe.label">Stay in touch</span>
-      <h2 class="h-section" data-i18n="subscribe.title">Would you like to receive our news?</h2>
-      <p class="body-text" data-i18n="subscribe.intro">We write when there is news from Cusco.</p>
-    </div>
-    <form class="form subscribe reveal" id="subscribeForm">
-      <label for="s_email" data-i18n="support.form_email">Email</label>
+    <h2 id="subscribeTitle" data-i18n="subscribe.title">¿Quieres recibir nuestras noticias?</h2>
+    <form class="form subscribe" id="subscribeForm" aria-labelledby="subscribeTitle">
       <div class="subscribe__row">
-        <input id="s_email" name="EMAIL" type="email" autocomplete="email" inputmode="email" required placeholder="you@email.com" data-i18n-ph="subscribe.ph">
-        <button type="submit" class="btn" data-i18n="subscribe.btn">Subscribe</button>
+        <input name="EMAIL" type="email" autocomplete="email" inputmode="email" required placeholder="tu@correo.com" data-i18n-ph="subscribe.ph" aria-label="Email">
+        <button type="submit" class="btn btn--dark" data-i18n="subscribe.btn">Suscribirme</button>
       </div>
       <input class="gf__hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="subscribe__captcha"></div>
-      <p class="subscribe__note" id="subscribeNote" role="status" data-i18n="subscribe.note">You can unsubscribe anytime.</p>
-      <p class="subscribe__note"><a href="/privacidad/" data-i18n="privacy.title" style="color:inherit">Privacy</a></p>
+      <p class="subscribe__note"><span id="subscribeNote" role="status" data-i18n="subscribe.note">Puedes darte de baja cuando quieras.</span> <a href="/privacidad/" data-i18n="privacy.title">Privacidad</a></p>
     </form>
   </div>
 </section>
-

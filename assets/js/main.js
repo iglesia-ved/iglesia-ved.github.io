@@ -5,12 +5,6 @@
 (function () {
   "use strict";
 
-  /* ---------- Year in footer (copyright line uses a {year} token, see i18n.js) ---------- */
-  window.SITE_YEAR = new Date().getFullYear();
-
-  const here = document.querySelector(".nav__links [aria-current]");
-  if (here) here.parentElement.scrollLeft = here.offsetLeft - (innerWidth - here.offsetWidth) / 2;
-
   /* ---------- Links to a section: photos above it load late and push it down, so stay on it until the visitor moves ---------- */
   const holdSection = () => {
     const el = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
@@ -25,17 +19,6 @@
   holdSection();
   addEventListener("hashchange", holdSection);
 
-  /* ---------- "New" pill: one item at a time, changing every few seconds ---------- */
-  const pillItems = document.querySelectorAll("#newsPill a");
-  if (pillItems.length > 1 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    let on = 0;
-    setInterval(() => {
-      pillItems[on].classList.remove("is-on");
-      on = (on + 1) % pillItems.length;
-      pillItems[on].classList.add("is-on");
-    }, 5000);
-  }
-
   /* ---------- Impact map: draws itself once it is on screen ---------- */
   document.querySelectorAll(".map").forEach((map) => {
     if (!("IntersectionObserver" in window)) return map.classList.add("is-on");
@@ -43,7 +26,7 @@
     io.observe(map.querySelector("svg")); // .map itself is display:contents, it has no box
   });
 
-  /* ---------- Give questionnaire: bring each new step into view, copy numbers, send the optional note ---------- */
+  /* ---------- Sending the forms ---------- */
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-7_bQwvm407DKi0c2EkBtoyVnK6eZbVilCd8vu3LpPFIqsLMiaDjwZQEk0cFqRRc/exec"; // Google Apps Script web app; while empty, falls back to email
   const TURNSTILE_KEY = "0x4AAAAAAGBjiXH6-nuFCg-d"; // Cloudflare Turnstile site key (public by design)
   // Cloudflare's check loads only when someone is about to send something, once per page
@@ -74,110 +57,10 @@
   const coded = async (form) => { for (let i = 0; i < 40 && !token(form); i++) await new Promise((ok) => setTimeout(ok, 250)); return token(form); };
   const send = async (form, fields) => {
     fields["cf-turnstile-response"] = await coded(form);
-    const r = await ask(SCRIPT_URL, { method: "POST", body: new URLSearchParams(fields) }, fields.receipt ? 90 : 25);
+    const r = await ask(SCRIPT_URL, { method: "POST", body: new URLSearchParams(fields) }, 25);
     if (!r.ok) throw r;
     return r;
   };
-  // receipts: photos shrink to 1600 px JPEG in the browser; PDFs up to 4 MB go as they are
-  const asDataURL = (blob) => new Promise((ok, no) => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.onerror = no; fr.readAsDataURL(blob); });
-  async function receipt(file) {
-    if (!file || !file.size) return "";
-    if (file.type.startsWith("image/")) {
-      try {
-        const img = await createImageBitmap(file);
-        const k = Math.min(1, 1600 / Math.max(img.width, img.height));
-        const c = Object.assign(document.createElement("canvas"), { width: Math.round(img.width * k), height: Math.round(img.height * k) });
-        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-        return c.toDataURL("image/jpeg", 0.82);
-      } catch (e) { /* a format the browser cannot draw (e.g. HEIC): send it as it is */ }
-    }
-    if (file.size > 4e6) throw "big";
-    return asDataURL(file);
-  }
-
-  const gf = document.getElementById("giveFlow");
-  if (gf) {
-    // trip planner: the answers so far, as one sentence the visitor can read back
-    const recap = () => {
-      const pick = (n) => [...gf.querySelectorAll(`[name="${n}"]:checked`)].map((i) => i.nextElementSibling.textContent.trim());
-      document.getElementById("tripRecap").textContent = [pick("who")[0], pick("what").join(", "), pick("when")[0]].filter(Boolean).join("\n");
-    };
-    document.addEventListener("langchange", recap);
-    // /give/#servir (button on the Church page) opens the trip planner directly
-    if (location.hash === "#servir") { const r = gf.querySelector('[name="how"][value="serve"]'); r.checked = true; r.dispatchEvent(new Event("change", { bubbles: true })); }
-    gf.addEventListener("change", (e) => {
-      recap();
-      if (e.target.type !== "radio") return;
-      if (e.target.name === "from") gf.querySelectorAll('[name="amount"]').forEach((i) => { i.checked = false; }); // soles are not dollars
-      if (e.target.name === "freq" || e.target.name === "who") captcha(gf, "#gfCaptcha"); // only people about to send load Cloudflare
-      requestAnimationFrame(() => {
-        const step = e.target.closest("fieldset");
-        const next = (e.target.name === "freq" && [...step.querySelectorAll(".gf__amt")].find((el) => el.offsetParent)) || [...gf.children].find((el) => el.offsetParent && el.compareDocumentPosition(step) & Node.DOCUMENT_POSITION_PRECEDING);
-        // move only when the next step is out of sight, and stop where it starts
-        if (next && next.getBoundingClientRect().top > innerHeight * .6) next.scrollIntoView({ block: "start" });
-      });
-    });
-    gf.addEventListener("click", (e) => {
-      const b = e.target.closest("[data-copy]");
-      if (!b) return;
-      navigator.clipboard?.writeText(b.textContent.trim()).then(() => { b.classList.add("is-copied"); setTimeout(() => b.classList.remove("is-copied"), 1500); });
-    });
-    const thank = (data, mailed) => {
-      const box = gf.querySelector(".gf__thanks");
-      const name = (data.get("name") || "").trim().split(" ")[0];
-      box.querySelector(".gf__who").textContent = name ? ", " + name : "";
-      const amt = data.get("amount");
-      box.querySelector(".gf__sum").textContent = amt && amt !== "other" ? `${amt} · ${t(data.get("freq") === "monthly" ? "gf.monthly" : "gf.once")}` : "";
-      box.querySelector(".gf__mailed").hidden = !mailed;
-      box.querySelector(".gf__to").textContent = data.get("email") || "";
-      gf.classList.add("is-thanked");
-      box.hidden = false;
-      box.focus({ preventScroll: true });
-      box.scrollIntoView({ behavior: "smooth", block: "center" });
-      window.umami?.track("give-thanks", { from: data.get("from"), freq: data.get("freq") });
-    };
-    gf.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const data = new FormData(gf);
-      const trip = data.get("how") === "serve";
-      const step = gf.querySelector(trip ? ".gf__trip" : ".gf__tell");
-      const btn = step.querySelector("button[type=submit]");
-      const err = step.querySelector(".gf__err");
-      const fail = (key) => { err.querySelector("span").textContent = t(key); err.hidden = false; btn.disabled = false; };
-      err.hidden = true;
-      gf.classList.toggle("is-trip", trip);
-      if (trip) { // the thank-you screen reads name and email from the same places as a gift
-        if (!/^\S+@\S+\.\S+$/.test(data.get("trip_email"))) return fail("trip.need_email");
-        data.set("name", data.get("trip_name")); data.set("email", data.get("trip_email")); data.delete("amount");
-      }
-      const fields = Object.fromEntries([...data].filter(([, v]) => typeof v === "string"));
-      fields.lang = document.documentElement.lang;
-      fields.type = trip ? "trip" : "give";
-      if (trip) { fields.what = data.getAll("what").join(","); fields.note = data.get("trip_note"); }
-      if (!SCRIPT_URL) {
-        const body = Object.entries(fields).filter(([k]) => !/website|turnstile|trip_/.test(k)).map(([k, v]) => `${k}: ${v}`).join("\n");
-        window.location.href = `mailto:iglesiabautistaved@gmail.com?subject=${encodeURIComponent(trip ? "Mission trip to Cusco" : "Ofrenda / compromiso")}&body=${encodeURIComponent(body)}`;
-        return thank(data, false);
-      }
-      btn.disabled = true;
-      const sending = gf.querySelector(".gf__sending");
-      const showSending = (on) => { gf.dataset.sending = on ? data.get("from") || "world" : ""; gf.classList.toggle("is-sending", on); sending.hidden = !on; sending.querySelector("p").textContent = t(trip ? "gf.sending_trip" : "gf.sending"); };
-      try {
-        const file = data.get("receipt_file");
-        if (!trip) { fields.receipt = await receipt(file); fields.receipt_name = file?.name || ""; }
-        showSending(true);
-        sending.scrollIntoView({ behavior: "smooth", block: "center" });
-        // the plane gets to land in Cusco even when Google answers fast
-        const [r] = await Promise.all([send(gf, fields), new Promise((ok) => setTimeout(ok, 3800))]);
-        showSending(false);
-        thank(data, !!r.mailed);
-      } catch (x) {
-        showSending(false);
-        fail(x === "big" ? "gf.receipt_big" : "gf.error");
-        resetCaptcha(gf);
-      }
-    });
-  }
 
   /* ---------- Calendar: past activities hide from the short lists and fade in the year grid; dates and months follow the visitor's language ---------- */
   const today = new Date(Date.now() - 5 * 36e5).toISOString().slice(0, 10);
@@ -210,15 +93,6 @@
   };
   dateRanges();
   document.addEventListener("langchange", dateRanges);
-
-  /* ---------- Privacy notice: once per browser ---------- */
-  const notice = document.getElementById("privacyNotice");
-  if (notice) {
-    let seen = false;
-    try { seen = localStorage.getItem("ved_notice") === "1"; } catch (e) {}
-    if (!seen && !location.pathname.startsWith("/privacidad")) notice.hidden = false;
-    notice.querySelector("button").addEventListener("click", () => { notice.hidden = true; try { localStorage.setItem("ved_notice", "1"); } catch (e) {} });
-  }
 
   /* ---------- Updates: 12 at a time (long pages froze some phones), filter by kind ---------- */
   const chips = document.getElementById("blogFilter");

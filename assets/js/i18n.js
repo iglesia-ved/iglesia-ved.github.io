@@ -216,6 +216,14 @@ const I18N = {
     "nav.epyl": "EPYL",
     "nav.blog": "Updates",
     "nav.support": "Give",
+    "nav.plan": "Plan your visit",
+    "bar.sunday": "This Sunday",
+    "bar.way": "Directions",
+    "close.title": "Come and <em>see</em>.<br>You are welcome.",
+    "close.music": "Music classes",
+    "close.write": "Prayer, visits and questions",
+    "close.map": "Open in Google Maps",
+    "faq.other": "Ask another question",
 
     "hero.top_left": "SERVING SINCE 1997 · CUSCO, PERU",
     "hero.top_right": "VEN-ID → VED",
@@ -247,14 +255,14 @@ const I18N = {
     "story.stat4": "Years serving Christ in Cusco",
 
     "church.label": "02 · Planting a New Church",
-    "church.title": "Iglesia Bautista “VED” — Cusco",
-    "church.intro": "Years ago, Cristobal planted his first congregation, Ven-Id. Today that work has grown into VED — “Vida en Dios,” Life in God — a young, registered Baptist church now organizing its own building and Sunday services in Cusco.",
+    "church.title": "Iglesia Bautista VED",
+    "church.intro": "Years ago, Cristobal planted his first congregation, Ven-Id. Today that work is VED, “Vida en Dios” (Life in God): a young Baptist church in San Jerónimo, Cusco.",
     "church.name_label": "The Name",
     "church.name_title": "“Come and VED — see — the place.”",
     "church.name_text": "<p>We asked the young congregation to suggest a name, and we settled on VED — drawn from Matthew 28:6: “He is not here, for he has risen, as he said. Come, VED — see the place where the Lord lay.” The tomb is empty. Christ has risen. That is the one message we exist to preach to every soul in Cusco.</p>",
     "church.begin_label": "Beginnings",
     "church.begin_title": "Two years of prayer, then two families said yes",
-    "church.begin_text": "<p>For two years we prayed the Lord would send a church-planting team. He answered with two families willing to start a new work in Cusco. Since March we have been meeting in the home of brother Rolando Quispe, who offered his house to begin. Pastor Julio Jaramillo — from Iglesia Getsemaní in Santa Anita, Lima, the church that sent Cristobal into this work — came to preach at our opening service. We printed two thousand evangelistic tracts, and God provided ten thousand more through another ministry. The sowing has begun.</p>",
+    "church.begin_text": "<p>For two years we prayed the Lord would send a church-planting team. He answered with two families willing to start a new work in Cusco. We began in March, in the home of brother Rolando Quispe, and today we meet in our own hall in San Jerónimo. Pastor Julio Jaramillo — from Iglesia Getsemaní in Santa Anita, Lima, the church that sent Cristobal into this work — came to preach at our opening service. We printed two thousand evangelistic tracts, and God provided ten thousand more through another ministry. The sowing has begun.</p>",
     "church.stat1": "People gathering each Sunday — kids, teens &amp; families",
     "church.stat3": "Evangelistic tracts printed and donated",
     "church.cta_title": "Would you like to come and serve?",
@@ -278,8 +286,8 @@ const I18N = {
     "epyl.quote1_cite": "Cristobal Churata, on the Curahuasi training",
 
     "blog.label": "04 · Field Notes",
-    "blog.title": "Updates from the field",
-    "blog.intro": "News from the church.",
+    "blog.title": "What God is doing at VED",
+    "blog.intro": "Church news",
     "nav.subscribe": "Subscribe",
     "blog.all": "All",
     "subscribe.label": "Stay in touch",
@@ -314,7 +322,7 @@ const I18N = {
     "support.card3_btn": "Plan a Trip",
     "support.form_email": "Email",
 
-    "footer.slogan": "Serving the <span class=\"shake\">Master</span> in Cusco, Peru.",
+    "footer.slogan": "Serving the Master in Cusco",
     "footer.about": "A Baptist church in San Jerónimo, Cusco.",
     "footer.explore": "Explore",
     "footer.connect": "Connect",
@@ -337,7 +345,7 @@ const I18N = {
     "post.next": "Next",
     "blog.eyebrow": "Field Notes",
     "pill.new": "New",
-    "post.back": "All updates",
+    "post.back": "All the news",
     "epyl.eyebrow": "Equipping Pastors &amp; Leaders",
     "epyl.recent": "From the field",
     "epyl.recent_title": "Recent trainings",
@@ -562,6 +570,14 @@ const I18N = {
     "nav.epyl": "EPYL",
     "nav.blog": "News",
     "nav.support": "Geben",
+    "nav.plan": "Besuch planen",
+    "bar.sunday": "Am Sonntag",
+    "bar.way": "Anfahrt",
+    "close.title": "Kommen und <em>sehen</em> Sie.<br>Sie sind willkommen.",
+    "close.music": "Musikunterricht",
+    "close.write": "Gebet, Besuche und Fragen",
+    "close.map": "In Google Maps öffnen",
+    "faq.other": "Andere Frage stellen",
 
     "hero.top_left": "IM DIENST SEIT 1997 · CUSCO, PERU",
     "hero.top_right": "VEN-ID → VED",
@@ -593,17 +609,17 @@ const I18N = {
     "story.stat4": "Jahre im Dienst für Christus in Cusco",
 
     "church.label": "02 · Gründung einer neuen Gemeinde",
-    "church.title": "Iglesia Bautista „VED“ — Cusco",
-    "church.intro": "Vor Jahren gründete Cristobal seine erste Gemeinde, Ven-Id. Heute ist daraus VED geworden – „Vida en Dios“, Leben in Gott – eine junge, offiziell registrierte Baptistengemeinde, die derzeit ihr eigenes Gebäude und ihre Sonntagsgottesdienste in Cusco organisiert.",
+    "church.title": "Iglesia Bautista VED",
+    "church.intro": "Vor Jahren gründete Cristobal seine erste Gemeinde, Ven-Id. Heute ist daraus VED geworden, „Vida en Dios“ (Leben in Gott): eine junge Baptistengemeinde in San Jerónimo, Cusco.",
     "church.name_label": "Der Name",
     "church.name_title": "„Kommt und VED – seht – die Stätte.“",
     "church.name_text": "<p>Wir baten die junge Gemeinde, Namen vorzuschlagen, und entschieden uns für VED – abgeleitet aus Matthäus 28,6: „Er ist nicht hier; er ist auferstanden, wie er gesagt hat. Kommt her und seht die Stätte, wo er gelegen hat.“ Das Grab ist leer. Christus ist auferstanden. Das ist die eine Botschaft, für die wir jeder Seele in Cusco predigen.</p>",
     "church.begin_label": "Die Anfänge",
     "church.begin_title": "Zwei Jahre Gebet, dann sagten zwei Familien Ja",
-    "church.begin_text": "<p>Zwei Jahre lang beteten wir, dass der Herr ein Gemeindegründungsteam senden würde. Er antwortete mit zwei Familien, die bereit waren, ein neues Werk in Cusco zu beginnen. Seit März treffen wir uns im Haus von Bruder Rolando Quispe, der sein Haus für den Anfang zur Verfügung stellte. Pastor Julio Jaramillo – von der Iglesia Getsemaní in Santa Anita, Lima, der Gemeinde, die Cristobal in dieses Werk aussandte – predigte bei unserem Eröffnungsgottesdienst. Wir druckten zweitausend Traktate, und Gott schenkte durch ein anderes Werk weitere zehntausend. Die Aussaat hat begonnen.</p>",
+    "church.begin_text": "<p>Zwei Jahre lang beteten wir, dass der Herr ein Gemeindegründungsteam senden würde. Er antwortete mit zwei Familien, die bereit waren, ein neues Werk in Cusco zu beginnen. Wir begannen im März im Haus von Bruder Rolando Quispe und treffen uns heute in unserem eigenen Saal in San Jerónimo. Pastor Julio Jaramillo – von der Iglesia Getsemaní in Santa Anita, Lima, der Gemeinde, die Cristobal in dieses Werk aussandte – predigte bei unserem Eröffnungsgottesdienst. Wir druckten zweitausend Traktate, und Gott schenkte durch ein anderes Werk weitere zehntausend. Die Aussaat hat begonnen.</p>",
     "church.stat1": "Menschen versammeln sich jeden Sonntag – Kinder, Jugendliche &amp; Familien",
     "church.stat3": "Evangelistische Traktate gedruckt und gespendet",
-    "church.cta_title": "Möchtest du kommen und mitdienen?",
+    "church.cta_title": "Möchten Sie kommen und mitdienen?",
     "church.cta_text": "Missionsreisen nach Cusco organisiert EPYL, unser Schwesterdienst.",
     "church.cta_btn1": "Besuch planen",
     "church.cta_btn2": "VED unterstützen",
@@ -624,8 +640,8 @@ const I18N = {
     "epyl.quote1_cite": "Cristobal Churata, über die Schulung in Curahuasi",
 
     "blog.label": "04 · Notizen vom Feld",
-    "blog.title": "Neuigkeiten vom Feld",
-    "blog.intro": "Neuigkeiten aus der Gemeinde.",
+    "blog.title": "Was Gott in VED tut",
+    "blog.intro": "Neues aus der Gemeinde",
     "nav.subscribe": "Abonnieren",
     "blog.all": "Alle",
     "subscribe.label": "In Kontakt bleiben",
@@ -660,7 +676,7 @@ const I18N = {
     "support.card3_btn": "Reise planen",
     "support.form_email": "E-Mail",
 
-    "footer.slogan": "Dem <span class=\"shake\">Meister</span> dienen in Cusco, Peru.",
+    "footer.slogan": "Dem Meister dienen in Cusco",
     "footer.about": "Eine Baptistengemeinde in San Jerónimo, Cusco.",
     "footer.explore": "Entdecken",
     "footer.connect": "Kontakt",
@@ -908,6 +924,14 @@ const I18N = {
     "nav.epyl": "EPYL",
     "nav.blog": "Nouvelles",
     "nav.support": "Donner",
+    "nav.plan": "Planifier ma visite",
+    "bar.sunday": "Dimanche",
+    "bar.way": "Itinéraire",
+    "close.title": "Venez et <em>voyez</em>.<br>Nous vous attendons.",
+    "close.music": "Cours de musique",
+    "close.write": "Prière, visites et questions",
+    "close.map": "Ouvrir dans Google Maps",
+    "faq.other": "Poser une autre question",
 
     "hero.top_left": "AU SERVICE DEPUIS 1997 · CUSCO, PÉROU",
     "hero.top_right": "VEN-ID → VED",
@@ -939,14 +963,14 @@ const I18N = {
     "story.stat4": "Années au service du Christ à Cusco",
 
     "church.label": "02 · Implantation d'une nouvelle église",
-    "church.title": "Iglesia Bautista « VED » — Cusco",
-    "church.intro": "Il y a des années, Cristobal a planté sa première congrégation, Ven-Id. Aujourd'hui, cette œuvre est devenue VED — « Vida en Dios », Vie en Dieu — une jeune église baptiste enregistrée qui organise désormais son propre bâtiment et ses cultes du dimanche à Cusco.",
+    "church.title": "Iglesia Bautista VED",
+    "church.intro": "Il y a des années, Cristobal a planté sa première congrégation, Ven-Id. Aujourd’hui, cette œuvre est VED, « Vida en Dios » (Vie en Dieu) : une jeune église baptiste à San Jerónimo, Cusco.",
     "church.name_label": "Le Nom",
     "church.name_title": "« Venez et VED — voyez — le lieu. »",
     "church.name_text": "<p>Nous avons demandé à la jeune congrégation de proposer des noms, et nous avons choisi VED — tiré de Matthieu 28.6 : « Il n'est point ici ; il est ressuscité, comme il l'avait dit. Venez, voyez le lieu où il était couché. » Le tombeau est vide. Christ est ressuscité. C'est là l'unique message que nous existons pour prêcher à chaque âme de Cusco.</p>",
     "church.begin_label": "Les débuts",
     "church.begin_title": "Deux ans de prière, puis deux familles ont dit oui",
-    "church.begin_text": "<p>Pendant deux ans, nous avons prié pour que le Seigneur envoie une équipe d'implantation d'église. Il a répondu avec deux familles prêtes à commencer une nouvelle œuvre à Cusco. Depuis mars, nous nous réunissons chez le frère Rolando Quispe, qui a offert sa maison pour débuter. Le pasteur Julio Jaramillo — de l'Iglesia Getsemaní à Santa Anita, Lima, l'église qui a envoyé Cristobal dans cette œuvre — est venu prêcher lors de notre culte d'ouverture. Nous avons imprimé deux mille tracts évangélistiques, et Dieu en a fourni dix mille de plus par un autre ministère. Les semailles ont commencé.</p>",
+    "church.begin_text": "<p>Pendant deux ans, nous avons prié pour que le Seigneur envoie une équipe d'implantation d'église. Il a répondu avec deux familles prêtes à commencer une nouvelle œuvre à Cusco. Nous avons commencé en mars chez le frère Rolando Quispe et nous nous réunissons aujourd’hui dans notre salle à San Jerónimo. Le pasteur Julio Jaramillo — de l'Iglesia Getsemaní à Santa Anita, Lima, l'église qui a envoyé Cristobal dans cette œuvre — est venu prêcher lors de notre culte d'ouverture. Nous avons imprimé deux mille tracts évangélistiques, et Dieu en a fourni dix mille de plus par un autre ministère. Les semailles ont commencé.</p>",
     "church.stat1": "Personnes réunies chaque dimanche — enfants, adolescents &amp; familles",
     "church.stat3": "Tracts évangélistiques imprimés et donnés",
     "church.cta_title": "Souhaitez-vous venir servir ?",
@@ -970,8 +994,8 @@ const I18N = {
     "epyl.quote1_cite": "Cristobal Churata, à propos de la formation à Curahuasi",
 
     "blog.label": "04 · Notes de terrain",
-    "blog.title": "Nouvelles du terrain",
-    "blog.intro": "Nouvelles de l’église.",
+    "blog.title": "Ce que Dieu fait à VED",
+    "blog.intro": "Nouvelles de l’église",
     "nav.subscribe": "S'abonner",
     "blog.all": "Tous",
     "subscribe.label": "Restons en contact",
@@ -1006,7 +1030,7 @@ const I18N = {
     "support.card3_btn": "Planifier un voyage",
     "support.form_email": "E-mail",
 
-    "footer.slogan": "Au service du <span class=\"shake\">Maître</span> à Cusco, Pérou.",
+    "footer.slogan": "Au service du Maître à Cusco",
     "footer.about": "Une église baptiste à San Jerónimo, Cusco.",
     "footer.explore": "Explorer",
     "footer.connect": "Contact",
@@ -1257,6 +1281,14 @@ const I18N = {
     "nav.epyl": "EPYL",
     "nav.blog": "Noticias",
     "nav.support": "Ofrendar",
+    "nav.plan": "Planea tu visita",
+    "bar.sunday": "Este domingo",
+    "bar.way": "Cómo llegar",
+    "close.title": "Ven y <em>ve</em>.<br>Te esperamos.",
+    "close.music": "Clases de música",
+    "close.write": "Oración, visitas y preguntas",
+    "close.map": "Abrir en Google Maps",
+    "faq.other": "Haz otra pregunta",
     "hero.eyebrow": "Una familia misionera en los Andes",
     "hero.title": "Descubre lo que <em>Dios</em> está haciendo en el Perú.",
     "hero.sub": "Por más de veinticinco años, Cristobal Churata ha entregado su vida y su tiempo a los pueblos quechuahablantes alrededor de Cusco: hoy planta una iglesia y prepara a la próxima generación de pastores y líderes.",
@@ -1280,14 +1312,14 @@ const I18N = {
     "story.stat2": "Se casa con Celia Berna Romero",
     "story.stat3": "Hijos: Cesia, Caleb y Camila",
     "story.stat4": "Años sirviendo a Cristo en Cusco",
-    "church.title": "Iglesia Bautista “VED” — Cusco",
-    "church.intro": "Hace años, Cristobal plantó su primera congregación, Ven-Id. Hoy esa obra ha crecido hasta ser VED —«Vida en Dios»—, una joven iglesia bautista registrada que organiza su propio local y sus cultos dominicales en Cusco.",
+    "church.title": "Iglesia Bautista VED",
+    "church.intro": "Hace años, Cristobal plantó su primera congregación, Ven-Id. Hoy esa obra es VED, «Vida en Dios»: una joven iglesia bautista en San Jerónimo, Cusco.",
     "church.name_label": "El nombre",
     "church.name_title": "«Venid, VED el lugar.»",
     "church.name_text": "<p>Pedimos a la joven congregación que propusiera un nombre, y elegimos VED, tomado de Mateo 28:6: «No está aquí, pues ha resucitado, como dijo. Venid, ved el lugar donde fue puesto el Señor». La tumba está vacía. Cristo ha resucitado. Ese es el único mensaje que existimos para predicar a cada alma en Cusco.</p>",
     "church.begin_label": "Los comienzos",
     "church.begin_title": "Dos años de oración, y dos familias dijeron que sí",
-    "church.begin_text": "<p>Durante dos años oramos para que el Señor enviara un equipo para plantar la iglesia. Él respondió con dos familias dispuestas a comenzar una nueva obra en Cusco. Desde marzo nos reunimos en la casa del hermano Rolando Quispe, quien ofreció su hogar para empezar. El pastor Julio Jaramillo —de la Iglesia Getsemaní en Santa Anita, Lima, la iglesia que envió a Cristobal a esta obra— vino a predicar en nuestro culto de apertura. Imprimimos dos mil tratados evangelísticos, y Dios proveyó diez mil más por medio de otro ministerio. La siembra ha comenzado.</p>",
+    "church.begin_text": "<p>Durante dos años oramos para que el Señor enviara un equipo para plantar la iglesia. Él respondió con dos familias dispuestas a comenzar una nueva obra en Cusco. Empezamos en marzo en la casa del hermano Rolando Quispe y hoy nos reunimos en nuestro local de San Jerónimo. El pastor Julio Jaramillo —de la Iglesia Getsemaní en Santa Anita, Lima, la iglesia que envió a Cristobal a esta obra— vino a predicar en nuestro culto de apertura. Imprimimos dos mil tratados evangelísticos, y Dios proveyó diez mil más por medio de otro ministerio. La siembra ha comenzado.</p>",
     "church.stat1": "Personas reunidas cada domingo: niños, jóvenes y familias",
     "church.stat3": "Tratados evangelísticos impresos y donados",
     "church.cta_title": "¿Te gustaría venir a servir?",
@@ -1304,8 +1336,8 @@ const I18N = {
     "epyl.loc4_desc": "Una provincia rural al este de Cusco, hogar de varios de los pastores y líderes a quienes EPYL acompaña.",
     "epyl.quote1": "«Todavía puedo nombrar a cada uno de ellos: prueba de que Dios obra por medio de hombres sencillos. Pasamos cinco días hermosos estudiando juntos. No es fácil enseñar a personas con tan poca formación teológica, pero son ellos los que el Señor provee para alcanzar a otros.»",
     "epyl.quote1_cite": "Cristobal Churata, sobre la capacitación en Curahuasi",
-    "blog.title": "Novedades del campo",
-    "blog.intro": "Noticias de la iglesia.",
+    "blog.title": "Lo que Dios está haciendo en VED",
+    "blog.intro": "Noticias de la iglesia",
     "blog.all": "Todas",
     "subscribe.label": "Sigamos en contacto",
     "subscribe.title": "¿Quieres recibir nuestras noticias?",
@@ -1336,7 +1368,7 @@ const I18N = {
     "support.card3_text": "Trae a tu iglesia en un viaje misionero a Cusco: evangelismo, enseñanza, construcción, Escuela Bíblica de Vacaciones.",
     "support.card3_btn": "Planear un viaje",
     "support.form_email": "Correo",
-    "footer.slogan": "Sirviendo al <span class=\"shake\">Maestro</span> en Cusco, Perú.",
+    "footer.slogan": "Sirviendo al Maestro en Cusco",
     "footer.about": "Iglesia bautista en San Jerónimo, Cusco.",
     "footer.explore": "Explorar",
     "footer.connect": "Contacto",
@@ -1348,7 +1380,7 @@ const I18N = {
     "post.next": "Siguiente",
     "blog.eyebrow": "Notas del campo",
     "pill.new": "Nuevo",
-    "post.back": "Todas las novedades",
+    "post.back": "Todas las noticias",
     "epyl.eyebrow": "Equipando Pastores y Líderes",
     "epyl.recent": "Desde el campo",
     "epyl.recent_title": "Capacitaciones recientes",
@@ -1386,13 +1418,8 @@ const I18N = {
       if (dict[key] !== undefined) el.innerHTML = dict[key];
     });
 
-    const copyEl = document.getElementById("copyrightLine");
-    if (copyEl && dict["footer.copyright"]) {
-      copyEl.innerHTML = dict["footer.copyright"].replace("{year}", window.SITE_YEAR || new Date().getFullYear());
-    }
-
     document.documentElement.lang = lang;
-    document.querySelectorAll(".nav__lang button").forEach((b) => {
+    document.querySelectorAll(".lang button").forEach((b) => {
       b.setAttribute("aria-current", b.getAttribute("data-lang") === lang ? "true" : "false");
     });
     document.querySelectorAll("time[datetime]").forEach((t) => {
@@ -1417,12 +1444,7 @@ const I18N = {
     } catch (e) {}
     if (!I18N[saved]) saved = "es"; // Quechua, Portuguese…: Spanish is closer than English
 
-    const copyEl = document.getElementById("copyrightLine");
-    if (copyEl) {
-      copyEl.innerHTML = copyEl.innerHTML.replace("{year}", window.SITE_YEAR || new Date().getFullYear());
-    }
-
-    if (saved !== "en") applyLang(saved);
+    applyLang(saved); // the pages are written in Spanish; this also puts the dates in the visitor's language
     document.documentElement.classList.remove("i18n-pending");
 
     document.querySelectorAll("[data-lang]").forEach((btn) => {

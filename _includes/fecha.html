@@ -1,0 +1,1 @@
+{%- assign meses = "ene,feb,mar,abr,may,jun,jul,ago,sept,oct,nov,dic" | split: "," -%}{%- assign m = include.d | date: "%-m" | minus: 1 -%}<time datetime="{{ include.d | date: "%Y-%m-%d" }}">{{ include.d | date: "%-d" }} {{ meses[m] }} {{ include.d | date: "%Y" }}</time>{%- comment -%} i18n.js writes it in the visitor's language {%- endcomment -%}

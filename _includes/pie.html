@@ -1,0 +1,16 @@
+{%- comment -%} Bottom of every page: when, where, how to write, and the bar for phones (a page with "no_bar: true" goes without it). {%- endcomment -%}
+{%- assign ch = site.data.church -%}{%- assign culto = ch.services[0] -%}{%- assign oracion = ch.week[0] -%}{%- assign musica = ch.week[1] -%}
+<footer class="close" id="cierre"><div class="wrap">
+  <h2 data-i18n-html="close.title">Ven y <em>ve</em>.<br>Te esperamos.</h2>
+  <div class="grid">
+    <div><div class="label" data-i18n="visit.when">Cuándo</div>{% include tx.html o=culto f="name" %}: {% include tx.html o=culto f="day" %}, {{ culto.opens }}–{{ culto.closes }}<br>{% include tx.html o=oracion f="name" %}: {% include tx.html o=oracion f="day" %}, {{ oracion.opens }}<br><a href="/musica/" data-i18n="close.music">Clases de música</a>: {% include tx.html o=musica f="day" %}, {{ musica.opens }}</div>
+    <div><div class="label" data-i18n="visit.where">Dónde</div>{{ ch.locality }}, {{ ch.region }}<br><span data-i18n="visit.landmark">Cerca de la Derrama Magisterial</span><br><a href="{{ ch.map }}" target="_blank" rel="noopener" data-i18n="close.map">Abrir en Google Maps</a></div>
+    <div><div class="label" data-i18n="ask.link">Escríbenos</div><a href="/escribenos/" data-i18n="close.write">Oración, visitas y preguntas</a><br><a href="mailto:iglesiabautistaved@gmail.com">iglesiabautistaved@gmail.com</a>{% if site.instagram != "" %}<br><a href="https://www.instagram.com/{{ site.instagram }}/" target="_blank" rel="noopener">Instagram</a>{% endif %}</div>
+  </div>
+  <div class="epyl"><span data-i18n="footer.sister">Ministerios hermanos</span><span><a href="{{ site.epyl_url }}/"><b>EPYL ↗</b></a> &nbsp;·&nbsp; <a href="{{ site.epyl_url }}/jovenes/"><b>EPYL for Youngs ↗</b></a></span></div>
+  <div class="sign" data-i18n="footer.slogan">Sirviendo al Maestro en Cusco</div>
+  <p class="close__end">© Iglesia Bautista VED · <a href="/privacidad/" data-i18n="privacy.title">Privacidad</a></p>
+</div></footer>
+{% unless page.no_bar %}
+<nav class="sticky" aria-label="Accesos"><a href="{% if include.home %}#domingo{% else %}/church/#visit{% endif %}" data-i18n="bar.sunday">Este domingo</a><a href="{% if include.home or page.url == '/church/' or page.url == '/musica/' %}#llegar{% else %}/church/#llegar{% endif %}" data-i18n="bar.way">Cómo llegar</a><a href="/escribenos/?para=oracion" data-i18n="ask.pray">Oración</a></nav>
+{% endunless %}
