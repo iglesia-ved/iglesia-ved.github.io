@@ -1,4 +1,4 @@
-# VED · EPYL
+# Iglesia VED
 
 Website of Iglesia Bautista VED and the EPYL ministry — Cusco, Peru.
 

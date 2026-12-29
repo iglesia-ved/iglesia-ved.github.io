@@ -8,7 +8,22 @@
   /* ---------- Year in footer (copyright line uses a {year} token, see i18n.js) ---------- */
   window.SITE_YEAR = new Date().getFullYear();
 
-  document.querySelector(".nav__links [aria-current]")?.scrollIntoView({ inline: "center", block: "nearest" });
+  const here = document.querySelector(".nav__links [aria-current]");
+  if (here) here.parentElement.scrollLeft = here.offsetLeft - (innerWidth - here.offsetWidth) / 2;
+
+  /* ---------- Links to a section: photos above it load late and push it down, so stay on it until the visitor moves ---------- */
+  const holdSection = () => {
+    const el = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (!el || !("ResizeObserver" in window)) return;
+    let first = true;
+    const ro = new ResizeObserver(() => { if (first) first = false; else el.scrollIntoView({ behavior: "instant" }); });
+    const stop = () => ro.disconnect();
+    ro.observe(document.body);
+    ["touchstart", "wheel", "keydown", "pointerdown"].forEach((e) => addEventListener(e, stop, { once: true, passive: true }));
+    setTimeout(stop, 5000);
+  };
+  holdSection();
+  addEventListener("hashchange", holdSection);
 
   /* ---------- "New" pill: one item at a time, changing every few seconds ---------- */
   const pillItems = document.querySelectorAll("#newsPill a");

@@ -4,7 +4,7 @@ sitemap: false
 ---
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="es">
-  <title>VED · EPYL</title>
+  <title>Iglesia VED</title>
   <subtitle>Novedades de la iglesia VED y el ministerio EPYL, Cusco, Perú</subtitle>
   <link href="{{ '/feed.xml' | absolute_url }}" rel="self"/>
   <link href="{{ '/updates/' | absolute_url }}"/>

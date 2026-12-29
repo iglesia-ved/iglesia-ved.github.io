@@ -34,7 +34,7 @@ image: /assets/img/posts/2026-11-ved-church/ved-church-cusco-2026-01.jpg
   <span class="eyebrow">Iglesia Bautista VED · Vida en Dios</span>
   <h1>Venid, <em>VED</em><br>el lugar.</h1>
   <p>Una joven iglesia bautista en Cusco que predica la tumba vacía a cada alma de la ciudad. Te esperamos este domingo.</p>
-  <div class="row"><a class="btn btn--accent" href="#domingo">Planea tu visita</a><a class="btn btn--light" href="/church/#visit">Cómo llegar</a></div>
+  <div class="row"><a class="btn btn--accent" href="#domingo">Planea tu visita</a><a class="btn btn--light" href="{{ ch.map }}" target="_blank" rel="noopener">Cómo llegar</a></div>
 </div></section>
 
 <div class="wrap sunday" id="domingo">
@@ -58,13 +58,13 @@ image: /assets/img/posts/2026-11-ved-church/ved-church-cusco-2026-01.jpg
   <h2>Siempre hay un lugar para ti.</h2>
   <div class="week" id="week">
     <div class="day" data-dow="0"><h3>domingo</h3>{% for s in ch.services %}<p><b>{{ s.opens }}</b>{{ s.name_es }}</p>{% endfor %}</div>
-    <div class="day day--empty" data-dow="1"><h3>lunes</h3><p>—</p></div>
-    <div class="day day--empty" data-dow="2"><h3>martes</h3><p>—</p></div>
-    <div class="day day--empty" data-dow="3"><h3>miércoles</h3><p>—</p></div>
-    <div class="day day--empty" data-dow="4"><h3>jueves</h3><p>—</p></div>
-    <div class="day day--empty" data-dow="5"><h3>viernes</h3><p>—</p></div>
+    {%- assign dias = "domingo,lunes,martes,miércoles,jueves,viernes" | split: "," -%}
+    {%- for n in (1..5) %}
+    <div class="day" data-dow="{{ n }}"><h3>{{ dias[n] }}</h3>{% for w in ch.week %}{% if w.dow contains n %}<p>{% if w.opens %}<b>{{ w.opens }}</b>{% endif %}{{ w.name_es }}</p>{% endif %}{% endfor %}</div>
+    {%- endfor %}
     <div class="day" data-dow="6"><h3>sábado</h3><p>Clases de música para jóvenes: piano, guitarra y violín</p></div>
   </div>
+  <p class="home-visit">¿Quieres que te visitemos en tu casa? <a class="btn btn--dark" href="mailto:iglesiabautistaved@gmail.com?subject={{ 'Visita a mi casa' | url_encode | replace: '+', '%20' }}">Pide una visita</a></p>
 </div></section>
 
 <section id="historia" style="padding-top:0"><div class="wrap split">
@@ -113,7 +113,7 @@ image: /assets/img/posts/2026-11-ved-church/ved-church-cusco-2026-01.jpg
   <h2>Ven y <em>ve</em>.<br>Te esperamos.</h2>
   <div class="grid">
     <div><div class="label">Cuándo</div>{% for s in ch.services %}{{ s.name_es }}: {{ s.day_es }}, {{ s.opens }} a {{ s.closes }}{% endfor %}</div>
-    <div><div class="label">Dónde</div>{{ ch.locality }}, {{ ch.region }}, cerca de la {{ ch.landmark }}</div>
+    <div><div class="label">Dónde</div>{{ ch.locality }}, {{ ch.region }}, cerca de la {{ ch.landmark }}<br><a style="text-decoration:underline" href="{{ ch.map }}" target="_blank" rel="noopener">Abrir en Google Maps</a></div>
     <div><div class="label">Escríbenos</div><a href="mailto:iglesiabautistaved@gmail.com">iglesiabautistaved@gmail.com</a></div>
   </div>
   <a class="epyl" href="{{ site.epyl_url }}/"><span>Somos parte de una familia que capacita pastores en los Andes</span><b>EPYL ↗</b></a>
@@ -122,7 +122,7 @@ image: /assets/img/posts/2026-11-ved-church/ved-church-cusco-2026-01.jpg
   <p style="margin-top:28px;font-size:13px;opacity:.7"><a href="/privacidad/">Privacidad</a> · <a href="/give/">Ofrendar</a> · <a href="/updates/">Noticias</a></p>
 </div></section>
 
-<nav class="sticky" aria-label="Accesos"><a href="#domingo">Este domingo</a><a href="/church/#visit">Cómo llegar</a><a href="mailto:iglesiabautistaved@gmail.com?subject={{ 'Pedido de oración' | url_encode }}">Oración</a></nav>
+<nav class="sticky" aria-label="Accesos"><a href="#domingo">Este domingo</a><a href="{{ ch.map }}" target="_blank" rel="noopener">Cómo llegar</a><a href="mailto:iglesiabautistaved@gmail.com?subject={{ 'Pedido de oración' | url_encode }}">Oración</a></nav>
 
 <script>
 (function () {

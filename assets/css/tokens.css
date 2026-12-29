@@ -35,7 +35,8 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+@media (max-width: 860px) { html { scroll-padding-top: 108px; } }
 
 body {
   margin: 0;

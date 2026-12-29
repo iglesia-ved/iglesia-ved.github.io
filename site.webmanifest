@@ -4,9 +4,9 @@ permalink: /site.webmanifest
 sitemap: false
 ---
 {
-  "name": "VED · EPYL",
-  "short_name": "VED · EPYL",
-  "description": "Iglesia Bautista VED y ministerio EPYL — Cusco, Perú",
+  "name": "Iglesia VED",
+  "short_name": "Iglesia VED",
+  "description": "Iglesia Bautista VED — Cusco, Perú",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#F8F5F0",

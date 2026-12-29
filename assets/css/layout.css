@@ -269,6 +269,8 @@
 /* every tile has the same shape whatever the photo; tapping shows it whole */
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(46%, 260px), 1fr)); gap: 10px; }
 .gallery img { width: 100%; height: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: 50% 30%; border-radius: 12px; }
+.gallery--land { grid-template-columns: repeat(auto-fill, minmax(min(46%, 320px), 1fr)); }
+.gallery--land img { aspect-ratio: 3/2; object-position: center; }
 .gallery .wide { grid-column: 1 / -1; aspect-ratio: 16/9; object-position: center; }
 [data-zoom] { cursor: zoom-in; }
 .courses { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 16px; }
@@ -694,7 +696,7 @@ body:has(.notice:not([hidden])) .pill { display: none; }
 .visit dl > div { display: grid; grid-template-columns: 130px 1fr; gap: 16px; padding: 16px 0; border-top: 1px solid var(--line-dark); }
 .visit dl > div:last-child { border-bottom: 1px solid var(--line-dark); }
 .visit dt { font-size: 14px; color: var(--stone-light); }
-.visit dd { margin: 0; font-size: 18px; line-height: 1.5; }
+.visit dd { grid-column: 2; margin: 0; font-size: 18px; line-height: 1.5; }
 .visit__note { font-size: 15px; opacity: .7; }
-.visit a { color: inherit; text-underline-offset: 4px; }
-@media (max-width: 560px) { .visit dl > div { grid-template-columns: 1fr; gap: 4px; } }
+.visit a { color: inherit; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 560px) { .visit dl > div { grid-template-columns: 1fr; gap: 4px; } .visit dd { grid-column: 1; } .visit dd + dd { margin-top: 10px; } }

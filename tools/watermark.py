@@ -11,7 +11,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 LOGO = Path(__file__).parent.parent / "assets/img/logos/logo-ved-crema.png"
-OWNER = "VED Church & EPYL Ministry, Cusco, Peru"
+OWNER = "Iglesia VED, Cusco, Peru"
 MAX_SIDE = 2560  # sharp on any screen; the full-size originals are never published
 
 
@@ -26,7 +26,7 @@ def stamp(src: Path, dst: Path, label: str = ""):
     seal.putalpha(seal.getchannel("A").point(lambda a: a * 0.8))
     layer.paste(seal, (w - unit * 5, h - unit * 5))
 
-    text = "© VED · EPYL" + (f" · {label}" if label else "")
+    text = "© Iglesia VED" + (f" · {label}" if label else "")
     ImageDraw.Draw(layer).text(
         (w - unit * 5.5, h - unit * 1.6), text, font=ImageFont.load_default(size=unit), anchor="rs",
         fill=(248, 245, 240, 230), stroke_width=max(unit // 12, 1), stroke_fill=(10, 10, 10, 150),
