@@ -13,11 +13,11 @@
 .sunday { margin-top:-90px; position:relative; z-index:2; }
 .sunday__card { background:#fff; border-radius:22px; padding:clamp(22px,4vw,36px); box-shadow:0 20px 60px rgba(31,58,46,.18); display:grid; grid-template-columns:1.1fr 1fr; gap:28px; align-items:center; }
 .sunday__date { font-family:var(--font-display); font-size:clamp(28px,4vw,40px); line-height:1.05; }
-.sunday__date em { color:var(--accent); font-style:italic; }
+.sunday__date em { color:var(--accent-text); font-style:italic; }
 .times { list-style:none; margin:0; padding:0; display:grid; gap:10px; }
 .times li { display:grid; grid-template-columns:96px 1fr; gap:12px; padding:12px 0; border-top:1px solid var(--line); }
 .times b { font-family:var(--font-display); font-weight:500; font-size:20px; color:var(--ved-green); }
-.times a { text-decoration:underline; text-underline-offset:4px; color:var(--accent); font-weight:500; }
+.times a { text-decoration:underline; text-underline-offset:4px; color:var(--accent-text); font-weight:500; }
 .times .is-main span { font-weight:600; }
 .sunday .row { display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; }
 

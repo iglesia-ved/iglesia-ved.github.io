@@ -11,9 +11,10 @@
 - start: 2027-01-18
   end: 2027-01-22
   kind: vbs
-  place: "Bolivia"
-  place_de: "Bolivien"
-  place_fr: "Bolivie"
+  place: "Los Trigales Church, Tarija (Bolivia)"
+  place_es: "Iglesia Los Trigales, Tarija (Bolivia)"
+  place_de: "Gemeinde Los Trigales, Tarija (Bolivien)"
+  place_fr: "Église Los Trigales, Tarija (Bolivie)"
 - start: 2027-02-08
   end: 2027-02-19
   kind: trip

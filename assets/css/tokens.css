@@ -26,7 +26,7 @@
   letter-spacing: -0.01em;
 }
 
-.accent { color: var(--accent); font-style: italic; }
+.accent { color: var(--accent-text); font-style: italic; }
 
 .label.on-dark { color: var(--stone-light); }
 
