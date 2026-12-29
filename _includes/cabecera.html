@@ -1,4 +1,4 @@
-{%- comment -%} Top of every page: next service, languages and menu. "home" = the home page, which has its own sections (and is only in Spanish). {%- endcomment -%}
+{%- comment -%} Top of every page: next service, languages and menu. "home" = the home page, which has its own sections. {%- endcomment -%}
 {%- assign culto = site.data.church.services[0] -%}
 <div class="topbar"><div class="wrap">
   <span><span class="topbar__more">{% include tx.html o=culto f="name" %}: </span><b>{% include tx.html o=culto f="day" %} {{ culto.opens }}</b><span class="topbar__more"> · {{ site.data.church.locality }}</span></span>

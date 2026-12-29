@@ -62,10 +62,7 @@ description: "Iglesia Bautista VED (Vida en Dios), una joven iglesia en Cusco, P
 <section id="preguntas" style="padding-top:0">
   <div class="wrap">
     <h2 data-i18n="faq.title">Preguntas frecuentes</h2>
-    <div class="faq">
-      {%- for item in site.data.faq %}{% capture q %}{% include tx.html o=item f="q" %}{% endcapture %}{% capture a %}{% include tx.html o=item f="a" %}{% endcapture %}
-      <details><summary>{{ q | strip }}</summary><p>{{ a | strip | replace: "[opens]", sv.opens | replace: "[closes]", sv.closes }}{% if item.url %} <a href="{% case item.url %}{% when "map" %}#llegar{% when "epyl" %}{{ site.epyl_url }}/{% else %}{{ item.url }}{% endcase %}">{% include tx.html o=item f="cta" %}</a>{% endif %}</p></details>{% endfor %}
-    </div>
+    {% include faq.html %}
     <p style="margin-top:26px"><a class="btn btn--dark" href="/escribenos/?para=pregunta" data-i18n="faq.other">Haz otra pregunta</a></p>
     <p class="aside"><span data-i18n="church.cta_text">Los viajes misioneros a Cusco los organiza EPYL, nuestro ministerio hermano.</span> <a href="{{ site.epyl_url }}/give/#servir" data-i18n="church.cta_title">¿Te gustaría venir a servir?</a></p>
   </div>

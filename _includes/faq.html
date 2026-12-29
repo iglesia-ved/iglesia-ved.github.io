@@ -1,0 +1,6 @@
+{%- comment -%} Frequent questions of _data/faq.yml, on the home page and on /church/. {%- endcomment -%}
+{%- assign sv = site.data.church.services[0] -%}
+<div class="faq">
+  {%- for item in site.data.faq %}{% capture q %}{% include tx.html o=item f="q" %}{% endcapture %}{% capture a %}{% include tx.html o=item f="a" %}{% endcapture %}
+  <details><summary>{{ q | strip }}</summary><p>{{ a | strip | replace: "[opens]", sv.opens | replace: "[closes]", sv.closes }}{% if item.url %} <a href="{% case item.url %}{% when "map" %}#llegar{% when "epyl" %}{{ site.epyl_url }}/{% else %}{{ item.url }}{% endcase %}">{% include tx.html o=item f="cta" %}</a>{% endif %}</p></details>{% endfor %}
+</div>

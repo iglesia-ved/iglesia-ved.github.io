@@ -72,3 +72,4 @@
   .event__date { display:flex; align-items:baseline; gap:10px; justify-self:start; padding:10px 16px; }
   .event__date b { font-size:34px; }
 }
+.day { text-transform:capitalize; }

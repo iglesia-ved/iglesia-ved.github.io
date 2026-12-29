@@ -21,32 +21,33 @@ image: /assets/img/posts/2026-11-ved-church/ved-church-cusco-2026-01.jpg
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/icon/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/img/icon/apple-touch-icon.png">
 <meta name="theme-color" content="#1F3A2E">
+<script>try{var l=localStorage.ved_lang||navigator.language.slice(0,2);if(l!="es")document.documentElement.className="i18n-pending"}catch(e){}</script>
 </head>
 <body>
 
 {% include cabecera.html home=true %}
 
 <section class="hero" style="padding:0"><div class="wrap">
-  <span class="eyebrow">Iglesia Bautista VED · Vida en Dios</span>
-  <h1>Venid, <em>VED</em><br>el lugar.</h1>
-  <p>Una iglesia bautista en San Jerónimo, Cusco. Te esperamos el domingo.</p>
-  <div class="row"><a class="btn btn--accent" href="#domingo">Planea tu visita</a><a class="btn btn--light" href="#llegar">Cómo llegar</a></div>
+  <span class="eyebrow" data-i18n="home.eyebrow">Iglesia Bautista VED · Vida en Dios</span>
+  <h1 data-i18n-html="home.h1">Venid, <em>VED</em><br>el lugar.</h1>
+  <p data-i18n="home.intro">Una iglesia bautista en San Jerónimo, Cusco. Te esperamos el domingo.</p>
+  <div class="row"><a class="btn btn--accent" href="#domingo" data-i18n="nav.plan">Planea tu visita</a><a class="btn btn--light" href="#llegar" data-i18n="bar.way">Cómo llegar</a></div>
 </div></section>
 
 <div class="wrap sunday" id="domingo">
   <div class="sunday__card">
     <div>
-      <span class="label">Este domingo</span>
+      <span class="label" data-i18n="home.this">Este domingo</span>
       <div class="sunday__date" id="nextSunday">Domingo</div>
-      <p style="color:var(--stone);margin:.6em 0 0">{{ ch.locality }}, cerca de la {{ ch.landmark }}.</p>
-      <div class="row"><a class="chip" href="/domingo.ics">＋ Añadir a mi calendario</a><a class="chip" href="https://wa.me/?text={{ 'Te invito a la Iglesia Bautista VED este domingo: ' | append: site.url | append: '/' | url_encode | replace: '+', '%20' }}">Compartir por WhatsApp</a></div>
+      <p style="color:var(--stone);margin:.6em 0 0">{{ ch.locality }}, <span data-i18n="home.near">cerca de la {{ ch.landmark }}</span>.</p>
+      <div class="row"><a class="chip" href="/domingo.ics" data-i18n="home.ics">＋ Añadir a mi calendario</a><a class="chip" id="shareSunday" data-i18n="mus.share" href="https://wa.me/?text={{ 'Te invito a la Iglesia Bautista VED este domingo: ' | append: site.url | append: '/' | url_encode | replace: '+', '%20' }}">Compartir por WhatsApp</a></div>
     </div>
     <ul class="times">
       {%- for s in ch.sunday %}
-      <li><b>{{ s.opens }}</b><span>{{ s.name_es }}{% if forloop.first %}<br><a href="/escribenos/?para=visita">Pide una visita a tu casa</a>{% endif %}</span></li>
+      <li><b>{{ s.opens }}</b><span>{% include tx.html o=s f="name" %}{% if forloop.first %}<br><a href="/escribenos/?para=visita" data-i18n="home.visit">Pide una visita a tu casa</a>{% endif %}</span></li>
       {%- endfor %}
       {%- for s in ch.services %}
-      <li class="is-main"><b>{{ s.opens }}</b><span>{{ s.name_es }}, hasta las {{ s.closes }}</span></li>
+      <li class="is-main"><b>{{ s.opens }}</b><span>{% include tx.html o=s f="name" %}, <span data-i18n="home.until">hasta las</span> {{ s.closes }}</span></li>
       {%- endfor %}
     </ul>
   </div>
@@ -55,15 +56,15 @@ image: /assets/img/posts/2026-11-ved-church/ved-church-cusco-2026-01.jpg
 {%- assign oracion = ch.week[0] -%}{%- assign musica = ch.week[1] %}
 <section id="semana" style="padding-bottom:0"><div class="wrap week">
   <article class="wk wk--pray">
-    <span class="label">{{ oracion.day_es | capitalize }}</span><b>{{ oracion.opens }}</b>
-    <h3>{{ oracion.name_es }}</h3>
-    <div class="row"><a class="chip" href="/escribenos/?para=oracion">Deja tu petición</a><a class="chip" href="#llegar">Cómo llegar</a></div>
+    <span class="label day">{% include tx.html o=oracion f="day" %}</span><b>{{ oracion.opens }}</b>
+    <h3>{% include tx.html o=oracion f="name" %}</h3>
+    <div class="row"><a class="chip" href="/escribenos/?para=oracion" data-i18n="visit.pray_btn">Deja tu petición</a><a class="chip" href="#llegar" data-i18n="bar.way">Cómo llegar</a></div>
   </article>
   <article class="wk wk--music">
-    <span class="label">{{ musica.day_es | capitalize }}</span><b>{{ musica.opens }}</b>
-    <h3>Clases de música</h3>
-    <p>Piano, guitarra y violín para jóvenes.</p>
-    <div class="row"><a class="chip" href="/musica/">Ver las clases</a></div>
+    <span class="label day">{% include tx.html o=musica f="day" %}</span><b>{{ musica.opens }}</b>
+    <h3 data-i18n="close.music">Clases de música</h3>
+    <p data-i18n="home.music">Piano, guitarra y violín para jóvenes.</p>
+    <div class="row"><a class="chip" href="/musica/" data-i18n="mus.see">Ver las clases</a></div>
   </article>
 </div></section>
 
@@ -72,53 +73,49 @@ image: /assets/img/posts/2026-11-ved-church/ved-church-cusco-2026-01.jpg
 <section id="historia"><div class="wrap split">
   <img src="/assets/img/posts/2026-11-ved-church/ved-church-cusco-2026-02.s.jpg" alt="La congregación de VED en su local" loading="lazy">
   <div>
-    <span class="label">Nuestra historia</span>
-    <h2>Dos años de oración, y dos familias dijeron que sí</h2>
-    <p>Oramos dos años para que el Señor enviara un equipo a empezar una iglesia en Cusco. Respondió con dos familias. Empezamos en la casa del hermano Rolando Quispe y hoy nos reunimos en nuestro local de San Jerónimo.</p>
-    <a class="btn btn--dark" href="/church/">Conócenos</a>
+    <span class="label" data-i18n="nav.story">Nuestra historia</span>
+    <h2 data-i18n="church.begin_title">Dos años de oración, y dos familias dijeron que sí</h2>
+    <p data-i18n="home.story">Oramos dos años para que el Señor enviara un equipo a empezar una iglesia en Cusco. Respondió con dos familias. Empezamos en la casa del hermano Rolando Quispe y hoy nos reunimos en nuestro local de San Jerónimo.</p>
+    <a class="btn btn--dark" href="/church/" data-i18n="home.meet">Conócenos</a>
   </div>
 </div></section>
 
 {% if evento %}
-<section id="evento" data-end="{{ evento.end | date: "%Y-%m-%d" }}" style="padding-top:0"><div class="wrap">
+<section id="evento" data-start="{{ evento.start | date: "%Y-%m-%d" }}" data-end="{{ evento.end | date: "%Y-%m-%d" }}" style="padding-top:0"><div class="wrap">
   <div class="event">
-    <div class="event__date"><b>{{ evento.start | date: "%-d" }}</b>{% assign m = evento.start | date: "%-m" | minus: 1 %}{% assign meses = "enero,febrero,marzo,abril,mayo,junio,julio,agosto,septiembre,octubre,noviembre,diciembre" | split: "," %}{{ meses[m] }}</div>
+    <div class="event__date"><b>{{ evento.start | date: "%-d" }}</b>{% assign m = evento.start | date: "%-m" | minus: 1 %}{% assign meses = "enero,febrero,marzo,abril,mayo,junio,julio,agosto,septiembre,octubre,noviembre,diciembre" | split: "," %}<span id="eventMonth">{{ meses[m] }}</span></div>
     <div>
-      <span class="label" style="color:var(--gold)">Próximo evento</span>
+      <span class="label" style="color:var(--gold)" data-i18n="home.event">Próximo evento</span>
       {%- capture evn %}{% if evento.kind == "vbs" %}Escuela Bíblica de Vacaciones{% else %}{{ evento.course_es | default: evento.course }}{% endif %}{% endcapture %}
-      <h2>{{ evn }}</h2>
-      <p>Del {{ evento.start | date: "%-d" }} al {{ evento.end | date: "%-d" }} de {% assign m2 = evento.end | date: "%-m" | minus: 1 %}{{ meses[m2] }} de {{ evento.end | date: "%Y" }} · {{ evento.place_es | default: evento.place }}</p>
+      <h2>{% if evento.kind == "vbs" %}<span data-i18n="agenda.vbs">{{ evn }}</span>{% else %}{% include tx.html o=evento f="course" %}{% endif %}</h2>
+      <p><span id="eventDays">Del {{ evento.start | date: "%-d" }} al {{ evento.end | date: "%-d" }} de {% assign m2 = evento.end | date: "%-m" | minus: 1 %}{{ meses[m2] }} de {{ evento.end | date: "%Y" }}</span> · {% include tx.html o=evento f="place" %}</p>
     </div>
-    <a class="btn btn--accent" href="/escribenos/?para=evento&amp;mensaje={{ evn | append: ': ' | url_encode }}">Inscribirme</a>
+    <a class="btn btn--accent" href="/escribenos/?para=evento&amp;mensaje={{ evn | append: ': ' | url_encode }}" data-i18n="mus.signup">Inscribirme</a>
   </div>
 </div></section>
 {% endif %}
 
 <section id="noticias" style="padding-top:0"><div class="wrap">
-  <span class="label">Noticias de la iglesia</span>
-  <h2>Lo que Dios está haciendo en VED</h2>
+  <span class="label" data-i18n="home.news">Noticias de la iglesia</span>
+  <h2 data-i18n="blog.title">Lo que Dios está haciendo en VED</h2>
   {%- assign noticias = site.posts | where: "kind", "Church" %}
   <div class="cards">
     {%- for p in noticias limit: 3 %}
-    <a class="card" href="{{ p.url }}">{% if p.photos %}<img src="/{{ p.photos[0].src | replace: '.jpg', '.s.jpg' }}" alt="" loading="lazy">{% endif %}<h3>{{ p.title_es | default: p.title }}</h3><p>{{ p.excerpt_es | default: p.excerpt | truncate: 130 }}</p></a>
+    <a class="card" href="{{ p.url }}">{% if p.photos %}<img src="/{{ p.photos[0].src | replace: '.jpg', '.s.jpg' }}" alt="" loading="lazy">{% endif %}<h3>{% include tx.html o=p f="title" %}</h3><p>{% include tx.html o=p f="excerpt" cut=130 %}</p></a>
     {%- endfor %}
   </div>
-  <p style="margin-top:26px"><a class="btn btn--dark" href="/updates/">Ver todas las noticias</a></p>
+  <p style="margin-top:26px"><a class="btn btn--dark" href="/updates/" data-i18n="home.all">Ver todas las noticias</a></p>
 </div></section>
 
 <section id="preguntas" style="padding-top:0"><div class="wrap">
-  <h2>Preguntas frecuentes</h2>
-  <div class="faq">
-    {%- for f in site.data.faq %}
-    <details><summary>{{ f.q_es }}</summary><p>{{ f.a_es | replace: "[opens]", sv.opens | replace: "[closes]", sv.closes }}{% if f.url %} <a href="{% case f.url %}{% when "map" %}#llegar{% when "epyl" %}{{ site.epyl_url }}/{% else %}{{ f.url }}{% endcase %}">{{ f.cta_es }}</a>{% endif %}</p></details>
-    {%- endfor %}
-  </div>
-  <p style="margin-top:26px"><a class="btn btn--dark" href="/escribenos/?para=pregunta">Haz otra pregunta</a></p>
+  <h2 data-i18n="faq.title">Preguntas frecuentes</h2>
+  {% include faq.html %}
+  <p style="margin-top:26px"><a class="btn btn--dark" href="/escribenos/?para=pregunta" data-i18n="faq.other">Haz otra pregunta</a></p>
 </div></section>
 
 <section class="pray"><div class="wrap">
-  <h2>¿Cómo podemos orar por ti?</h2>
-  <a class="btn btn--accent" href="/escribenos/?para=oracion">Pide oración</a>
+  <h2 data-i18n="home.pray">¿Cómo podemos orar por ti?</h2>
+  <a class="btn btn--accent" href="/escribenos/?para=oracion" data-i18n="home.pray_btn">Pide oración</a>
 </div></section>
 
 {% include pie.html home=true %}
@@ -128,15 +125,20 @@ image: /assets/img/posts/2026-11-ved-church/ved-church-cusco-2026-01.jpg
   // hour of Cusco (UTC-5); once the main service is over, the next Sunday
   var now = new Date(Date.now() - 5 * 36e5), d = now.getUTCDay(), over = d === 0 && now.getUTCHours() >= {{ sv.closes | slice: 0, 2 | plus: 0 }};
   var sun = new Date(+now + (over ? 7 : (7 - d) % 7) * 864e5);
-  document.getElementById("nextSunday").innerHTML = (d === 0 && !over ? "Hoy, domingo " : "Domingo ") + "<em>" + sun.toLocaleDateString("es-PE", { day: "numeric", month: "long", timeZone: "UTC" }) + "</em>";
-
   // an event that is over leaves by itself
   var ev = document.getElementById("evento");
   if (ev && ev.dataset.end < now.toISOString().slice(0, 10)) ev.hidden = true;
 
-  // this page is in Spanish; the church page also speaks English, German and French
-  document.querySelectorAll("[data-lang]").forEach(function (b) {
-    b.addEventListener("click", function () { try { localStorage.ved_lang = b.dataset.lang; } catch (e) {} if (b.dataset.lang !== "es") location.href = "/church/"; });
+  // the dates and the invitation, in the visitor's language
+  var es = document.getElementById("eventDays") && document.getElementById("eventDays").textContent;
+  document.addEventListener("langchange", function (e) {
+    var lang = e.detail.lang, t = I18N[lang], fmt = function (d, o) { o.timeZone = "UTC"; return new Intl.DateTimeFormat(lang, o).format(d); };
+    document.getElementById("nextSunday").innerHTML = t[d === 0 && !over ? "home.today" : "home.sunday"] + " <em>" + fmt(sun, { day: "numeric", month: "long" }) + "</em>";
+    document.getElementById("shareSunday").href = "https://wa.me/?text=" + encodeURIComponent(t["home.invite"] + " {{ site.url }}/");
+    if (!ev) return;
+    var a = new Date(ev.dataset.start), b = new Date(ev.dataset.end);
+    document.getElementById("eventMonth").textContent = fmt(a, { month: "long" });
+    try { document.getElementById("eventDays").textContent = lang === "es" ? es : new Intl.DateTimeFormat(lang, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).formatRange(a, b); } catch (err) { /* older browsers keep the Spanish date */ }
   });
 
   // the bar marks the section on screen
@@ -150,6 +152,7 @@ image: /assets/img/posts/2026-11-ved-church/ved-church-cusco-2026-01.jpg
   links.forEach(function (a) { io.observe(document.querySelector(a.hash)); });
 })();
 </script>
+<script src="/assets/js/i18n.js?v={{ site.time | date: "%s" }}"></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="525c73d1-9c99-4be5-af16-321fc4eefe73" data-do-not-track="true" data-exclude-search="true" data-domains="ved-ministry.github.io"></script>
 </body>
 </html>
