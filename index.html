@@ -27,14 +27,14 @@ image: /assets/img/posts/2026-11-ved-church/ved-church-cusco-2026-01.jpg
 
 <header class="nav"><div class="wrap">
   <a class="brand" href="/"><img src="/assets/img/logos/logo-ved-verde-156.webp" alt="" width="36" height="36"><span>Iglesia VED<small>Vida en Dios · Cusco</small></span></a>
-  <nav aria-label="Secciones"><a href="#domingo">Visítanos</a><a href="/church/">Nosotros</a><a href="/musica/">Música</a><a href="/updates/">Noticias</a><a href="/give/">Ofrendar</a></nav>
+  <nav aria-label="Secciones"><a href="/church/">Nosotros</a><a href="/musica/">Música</a><a href="/updates/">Noticias</a><a href="/give/">Ofrendar</a></nav>
   <a class="btn btn--accent" href="#domingo">Planea tu visita</a>
 </div></header>
 
 <section class="hero" style="padding:0"><div class="wrap">
   <span class="eyebrow">Iglesia Bautista VED · Vida en Dios</span>
   <h1>Venid, <em>VED</em><br>el lugar.</h1>
-  <p>Una joven iglesia bautista en Cusco que predica la tumba vacía a cada alma de la ciudad. Te esperamos este domingo.</p>
+  <p>Una iglesia bautista en San Jerónimo, Cusco. Te esperamos el domingo.</p>
   <div class="row"><a class="btn btn--accent" href="#domingo">Planea tu visita</a><a class="btn btn--light" href="#llegar">Cómo llegar</a></div>
 </div></section>
 
@@ -43,7 +43,7 @@ image: /assets/img/posts/2026-11-ved-church/ved-church-cusco-2026-01.jpg
     <div>
       <span class="label">Este domingo</span>
       <div class="sunday__date" id="nextSunday">Domingo</div>
-      <p style="color:var(--stone);margin:.6em 0 0">{{ ch.locality }}, cerca de la {{ ch.landmark }}. Ven como estés: abrimos la Biblia, cantamos y oramos juntos.</p>
+      <p style="color:var(--stone);margin:.6em 0 0">{{ ch.locality }}, cerca de la {{ ch.landmark }}.</p>
       <div class="row"><a class="chip" href="/domingo.ics">＋ Añadir a mi calendario</a><a class="chip" href="https://wa.me/?text={{ 'Te invito a la Iglesia Bautista VED este domingo: ' | append: site.url | append: '/' | url_encode | replace: '+', '%20' }}">Compartir por WhatsApp</a></div>
     </div>
     <ul class="times">
@@ -51,7 +51,7 @@ image: /assets/img/posts/2026-11-ved-church/ved-church-cusco-2026-01.jpg
       <li><b>{{ s.opens }}</b><span>{{ s.name_es }}{% if forloop.first %}<br><a href="/escribenos/?para=visita">Pide una visita a tu casa</a>{% endif %}</span></li>
       {%- endfor %}
       {%- for s in ch.services %}
-      <li class="is-main"><b>{{ s.opens }}</b><span>{{ s.name_es }}, de {{ s.opens }} a {{ s.closes }}</span></li>
+      <li class="is-main"><b>{{ s.opens }}</b><span>{{ s.name_es }}, hasta las {{ s.closes }}</span></li>
       {%- endfor %}
     </ul>
   </div>
@@ -62,13 +62,12 @@ image: /assets/img/posts/2026-11-ved-church/ved-church-cusco-2026-01.jpg
   <article class="wk">
     <span class="label">{{ oracion.day_es | capitalize }}</span><b>{{ oracion.opens }}</b>
     <h3>{{ oracion.name_es }}</h3>
-    <p>Oramos por tu familia, tu salud, tu trabajo y por nuestra ciudad.</p>
     <div class="row"><a class="chip" href="/escribenos/?para=oracion">Deja tu petición</a><a class="chip" href="#llegar">Cómo llegar</a></div>
   </article>
   <article class="wk wk--music">
     <span class="label">{{ musica.day_es | capitalize }}</span><b>{{ musica.opens }}</b>
     <h3>Clases de música</h3>
-    <p>Piano, guitarra y violín para jóvenes. {{ musica.price | replace: ' ', '&nbsp;' }} por clase. Trae tu guitarra o violín; el piano está aquí.</p>
+    <p>Piano, guitarra y violín para jóvenes.</p>
     <div class="row"><a class="chip" href="/musica/">Ver las clases</a></div>
   </article>
 </div></section>
@@ -80,7 +79,7 @@ image: /assets/img/posts/2026-11-ved-church/ved-church-cusco-2026-01.jpg
   <div>
     <span class="label">Nuestra historia</span>
     <h2>Dos años de oración, y dos familias dijeron que sí</h2>
-    <p>Hace años, Cristobal plantó su primera congregación, Ven-Id. Hoy esa obra ha crecido hasta ser VED, «Vida en Dios», una joven iglesia bautista registrada que organiza su propio local y sus cultos dominicales en Cusco.</p>
+    <p>Oramos dos años para que el Señor enviara un equipo a empezar una iglesia en Cusco. Respondió con dos familias. Empezamos en la casa del hermano Rolando Quispe y hoy nos reunimos en nuestro local de San Jerónimo.</p>
     <a class="btn btn--dark" href="/church/">Conócenos</a>
   </div>
 </div></section>
@@ -124,7 +123,6 @@ image: /assets/img/posts/2026-11-ved-church/ved-church-cusco-2026-01.jpg
 
 <section class="pray"><div class="wrap">
   <h2>¿Cómo podemos orar por ti?</h2>
-  <p>Escríbenos tu petición. La leeremos y oraremos por ti.</p>
   <a class="btn btn--accent" href="/escribenos/?para=oracion">Pide oración</a>
 </div></section>
 
@@ -133,10 +131,9 @@ image: /assets/img/posts/2026-11-ved-church/ved-church-cusco-2026-01.jpg
   <div class="grid">
     <div><div class="label">Cuándo</div>{% for s in ch.services %}{{ s.name_es }}: {{ s.day_es }}, {{ s.opens }} a {{ s.closes }}{% endfor %}<br>{{ oracion.name_es }}: {{ oracion.day_es }}, {{ oracion.opens }}<br><a style="text-decoration:underline" href="/musica/">Clases de música</a>: {{ musica.day_es }}, {{ musica.opens }}</div>
     <div><div class="label">Dónde</div>{{ ch.locality }}, {{ ch.region }}, cerca de la {{ ch.landmark }}<br><a style="text-decoration:underline" href="{{ ch.map }}" target="_blank" rel="noopener">Abrir en Google Maps</a></div>
-    <div><div class="label">Escríbenos</div><a style="text-decoration:underline" href="/escribenos/">Oración, visitas y preguntas</a><br><a href="mailto:iglesiabautistaved@gmail.com">iglesiabautistaved@gmail.com</a></div>
+    <div><div class="label">Escríbenos</div><a style="text-decoration:underline" href="/escribenos/">Oración, visitas y preguntas</a><br><a href="mailto:iglesiabautistaved@gmail.com">iglesiabautistaved@gmail.com</a>{% if site.instagram != "" %}<br><a style="text-decoration:underline" href="https://www.instagram.com/{{ site.instagram }}/" target="_blank" rel="noopener">Instagram</a>{% endif %}</div>
   </div>
-  <a class="epyl" href="{{ site.epyl_url }}/"><span>Somos parte de una familia que capacita pastores en los Andes</span><b>EPYL ↗</b></a>
-  <a class="epyl" href="{{ site.epyl_url }}/jovenes/"><span>¿Eres joven y ya sirves en tu iglesia?</span><b>EPYL for Youngs ↗</b></a>
+  <div class="epyl"><span>Ministerios hermanos</span><span><a href="{{ site.epyl_url }}/"><b>EPYL ↗</b></a> &nbsp;·&nbsp; <a href="{{ site.epyl_url }}/jovenes/"><b>EPYL for Youngs ↗</b></a></span></div>
   <div class="sign">Sirviendo al Maestro en Cusco</div>
   <p style="margin-top:28px;font-size:13px;opacity:.7"><a href="/privacidad/">Privacidad</a> · <a href="/give/">Ofrendar</a> · <a href="/updates/">Noticias</a></p>
 </div></section>

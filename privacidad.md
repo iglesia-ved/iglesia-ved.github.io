@@ -17,7 +17,7 @@ no_pill: true
 En la Iglesia Bautista VED y el ministerio EPYL respetamos tu privacidad y cuidamos los datos que nos confías.
 
 ## Qué datos recogemos
-Solo los que tú nos das en los formularios del sitio: tu nombre, tu correo o teléfono, tu mensaje, tu dirección si pides una visita y, si lo adjuntas, el comprobante de una ofrenda.
+Solo los que tú nos das en los formularios del sitio: tu nombre, tu correo o teléfono, tu mensaje y tu dirección si pides una visita.
 
 ## Para qué los usamos
 Para responderte, agradecerte y, si te suscribiste, enviarte novedades del ministerio. Un pedido de oración solo lo lee la familia pastoral, salvo que nos permitas compartirlo con la iglesia. No los vendemos ni los cedemos con fines comerciales. Este sitio no procesa pagos.
@@ -40,7 +40,7 @@ Puedes pedirnos ver, corregir o borrar tus datos, o dejar de recibir correos, cu
 At VED Baptist Church and the EPYL ministry we respect your privacy and take care of the information you entrust to us.
 
 ## What we collect
-Only what you give us through the forms on this site: your name, your email or phone, your message, your address if you ask for a visit and, if you attach it, the receipt of a gift.
+Only what you give us through the forms on this site: your name, your email or phone, your message and your address if you ask for a visit.
 
 ## How we use it
 To answer you, to thank you and, if you subscribed, to send you ministry updates. A prayer request is read only by the pastor’s family, unless you allow us to share it with the church. We do not sell it or pass it on for commercial purposes. This site does not process payments.
@@ -63,7 +63,7 @@ You may ask us to see, correct or delete your data, or to stop receiving emails,
 In der Baptistengemeinde VED und im Dienst EPYL achten wir Ihre Privatsphäre und gehen sorgsam mit den Daten um, die Sie uns anvertrauen.
 
 ## Welche Daten wir erheben
-Nur die, die Sie uns über die Formulare dieser Website geben: Ihren Namen, Ihre E-Mail oder Telefonnummer, Ihre Nachricht, Ihre Adresse, wenn Sie um einen Besuch bitten, und, falls Sie ihn anhängen, den Beleg einer Gabe.
+Nur die, die Sie uns über die Formulare dieser Website geben: Ihren Namen, Ihre E-Mail oder Telefonnummer, Ihre Nachricht und Ihre Adresse, wenn Sie um einen Besuch bitten.
 
 ## Wofür wir sie nutzen
 Um Ihnen zu antworten, Ihnen zu danken und Ihnen, wenn Sie sich angemeldet haben, Neuigkeiten zu senden. Ein Gebetsanliegen liest nur die Pastorenfamilie, außer Sie erlauben uns, es mit der Gemeinde zu teilen. Wir verkaufen sie nicht und geben sie nicht zu kommerziellen Zwecken weiter. Diese Website wickelt keine Zahlungen ab.
@@ -86,7 +86,7 @@ Sie können jederzeit Auskunft, Berichtigung oder Löschung Ihrer Daten verlange
 À l’Église baptiste VED et au ministère EPYL, nous respectons votre vie privée et prenons soin des données que vous nous confiez.
 
 ## Ce que nous recueillons
-Uniquement ce que vous nous donnez dans les formulaires du site : votre nom, votre e-mail ou téléphone, votre message, votre adresse si vous demandez une visite et, si vous le joignez, le reçu d’un don.
+Uniquement ce que vous nous donnez dans les formulaires du site : votre nom, votre e-mail ou téléphone, votre message et votre adresse si vous demandez une visite.
 
 ## À quoi cela sert
 À vous répondre, à vous remercier et, si vous êtes inscrit, à vous envoyer des nouvelles du ministère. Une demande de prière n’est lue que par la famille pastorale, sauf si vous nous permettez de la partager avec l’église. Nous ne les vendons pas et ne les cédons pas à des fins commerciales. Ce site ne traite aucun paiement.

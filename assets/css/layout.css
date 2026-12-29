@@ -360,7 +360,7 @@
 }
 @media (prefers-reduced-motion: reduce) { .footer-slogan .shake { animation: none; } }
 
-.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 32px; margin-top: 72px; }
+.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr; gap: 32px; margin-top: 72px; }
 .footer-col .label { color: var(--stone-light); margin-bottom: 16px; }
 .footer-col a, .footer-col p { display: block; font-size: 15px; line-height: 1.6; color: #CFE0D6; }
 .footer-col a { width: fit-content; padding-block: 8px; text-decoration: underline; text-underline-offset: 4px; }

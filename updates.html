@@ -12,7 +12,7 @@ description: "Informes del campo, reflexiones y noticias del ministerio EPYL y l
 ---
 <section>
   <div class="wrap">
-    <p class="body-text" data-i18n="blog.intro">Short updates from Cusco — new visits, answered prayers, and what God is doing week by week. New entries are added regularly.</p>
+    <p class="body-text" data-i18n="blog.intro">News from the church.</p>
     <div class="blog-filter" id="blogFilter">
       <button class="chip" data-kind="" aria-pressed="true" data-i18n="blog.all">All</button>
       {% assign iglesia = site.posts | where: "kind", "Church" %}{% assign evangelio = site.posts | where: "kind", "Gospel" %}{% assign recent = iglesia | concat: evangelio | sort: "date" | reverse %}{% assign kinds = recent | map: "kind" | uniq %}{% for k in kinds %}<button class="chip" data-kind="{{ k }}" aria-pressed="false" data-i18n="kind.{{ k }}">{{ k }}</button>{% endfor %}

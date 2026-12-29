@@ -1,15 +1,14 @@
 title: Iglesia VED
-tagline: Iglesia en Cusco y capacitación de pastores en los Andes del Perú
-description: Iglesia Bautista VED y el ministerio EPYL — plantando una iglesia en Cusco y capacitando pastores quechuas y aymaras en los Andes del Perú. Church planting and pastor training in Cusco, Peru.
+tagline: Iglesia bautista en San Jerónimo, Cusco
+description: Iglesia Bautista VED (Vida en Dios), en San Jerónimo, Cusco. Horarios, noticias y cómo visitarnos. A Baptist church in San Jerónimo, Cusco, Peru.
 lang: es_PE
 logo: /assets/img/logos/logo-ved-negro.png
-image: /assets/img/posts/2026-11-desaguadero/peru-highlands-titicaca-2026-01.jpg
+image: /assets/img/posts/2026-11-ved-church/ved-church-cusco-2026-01.jpg
 author: Cristobal Churata
 social:
-  name: Ministerio EPYL
+  name: Iglesia Bautista VED
   links:
-    - https://www.facebook.com/ministerioepyl
-    - https://www.youtube.com/@ministerioepyl
+    - https://www.instagram.com/epyl_getsemani/
 plugins: [jekyll-seo-tag, jekyll-sitemap]
 webmaster_verifications:
   google: 4QRyJC7hb7rg_xJuqChzbO7LcowRVnHZy9KCPQyijnc
@@ -20,7 +19,7 @@ url: https://ved-ministry.github.io
 permalink: /updates/:title/
 exclude: [tools, README.md, go/README.md]
 
-# Instagram account of the church (without @). Leave empty until there is one.
+# Instagram account of the church (without @). For now the church has only Instagram.
 instagram: "epyl_getsemani"
 
 # Sister site: the EPYL ministry (story, training, agenda, letters and archive live there)

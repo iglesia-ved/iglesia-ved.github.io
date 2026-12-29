@@ -27,7 +27,7 @@
 
 <nav class="nav" id="siteNav">
   <a href="/" class="nav__brand">
-    <img src="/assets/img/logos/logo-ved-negro-156.webp" alt="" width="36" height="36">
+    <img src="/assets/img/logos/logo-ved-verde-156.webp" alt="" width="36" height="36">
     <span>Iglesia VED</span>
   </a>
   <div class="nav__lang" role="group" aria-label="Language">
@@ -46,10 +46,6 @@
 </nav>
 
 
-<div class="notice" id="privacyNotice" hidden>
-  <p><span data-i18n="notice.text">This site uses no advertising or tracking cookies.</span> <a href="/privacidad/" data-i18n="notice.more">Privacy</a></p>
-  <button type="button" class="btn" data-i18n="notice.ok">Got it</button>
-</div>
 {% unless page.no_pill or page.layout == "post" %}<div class="pill" id="newsPill">{% for p in site.posts limit: 3 %}
   <a href="{{ p.url }}"{% if forloop.first %} class="is-on"{% endif %}><b data-i18n="pill.new">New</b>{% include tx.html o=p f="title" %}</a>{% endfor %}
   {% assign arch = site.posts | where: "kind", "Archive" %}{% assign k = site.time | date: "%j" | modulo: arch.size %}{% assign a = arch[k] %}
@@ -76,23 +72,25 @@
     <div class="footer-grid">
       <div class="footer-col">
         <span class="label">Iglesia VED</span>
-        <p data-i18n="footer.about">Iglesia Bautista VED and the EPYL ministry, led by Cristobal Churata and family — planting churches and training pastors in the Cusco region of Peru.</p>
+        <p data-i18n="footer.about">A Baptist church in San Jerónimo, Cusco.</p>
       </div>
       <div class="footer-col">
         <span class="label" data-i18n="footer.explore">Explore</span>
-        <a href="{{ site.epyl_url }}/story/" data-i18n="nav.story">Our Story</a>
-        <a href="/church/" data-i18n="nav.church">VED Church</a>
-        <a href="{{ site.epyl_url }}/" data-i18n="nav.epyl">EPYL</a>
-        <a href="{{ site.epyl_url }}/jovenes/">EPYL for Youngs</a>
+        <a href="/church/" data-i18n="nav.about">About</a>
+        <a href="/musica/" data-i18n="nav.music">Music</a>
         <a href="/updates/" data-i18n="nav.blog">Updates</a>
+        <a href="/give/" data-i18n="nav.support">Give</a>
       </div>
       <div class="footer-col">
         <span class="label" data-i18n="footer.connect">Connect</span>
         <a href="/escribenos/" data-i18n="ask.link">Write to us</a>
         <a href="mailto:iglesiabautistaved@gmail.com">iglesiabautistaved@gmail.com</a>
-        <a href="https://youtube.com/@ministerioepyl" target="_blank" rel="noopener">YouTube · EPYL</a>
-        <a href="https://www.facebook.com/ministerioepyl" target="_blank" rel="noopener">Facebook · EPYL</a>
-        {% if site.instagram %}<a href="https://www.instagram.com/{{ site.instagram }}/" target="_blank" rel="noopener">Instagram · {{ site.instagram }}</a>{% endif %}
+        {% if site.instagram %}<a href="https://www.instagram.com/{{ site.instagram }}/" target="_blank" rel="noopener">Instagram</a>{% endif %}
+      </div>
+      <div class="footer-col">
+        <span class="label" data-i18n="footer.sister">Sister ministries</span>
+        <a href="{{ site.epyl_url }}/" target="_blank" rel="noopener">EPYL ↗</a>
+        <a href="{{ site.epyl_url }}/jovenes/" target="_blank" rel="noopener">EPYL for Youngs ↗</a>
       </div>
       <div class="footer-col">
         <span class="label" data-i18n="footer.language">Language</span>
@@ -104,8 +102,8 @@
     </div>
 
     <div class="footer-bottom">
-      <span id="copyrightLine" data-i18n="footer.copyright">© {year} Cristobal Churata · VED Church &amp; EPYL Ministry, Cusco, Peru</span>
-      <span><a href="/privacidad/" data-i18n="privacy.title">Privacy</a> · <span data-i18n="footer.built">Built in faith</span></span>
+      <span id="copyrightLine" data-i18n="footer.copyright">© {year} Iglesia Bautista VED · San Jerónimo, Cusco, Peru</span>
+      <span><a href="/privacidad/" data-i18n="privacy.title">Privacy</a></span>
     </div>
   </div>
 </footer>
