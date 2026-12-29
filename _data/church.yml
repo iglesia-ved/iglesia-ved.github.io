@@ -14,32 +14,13 @@ services:
     name_es: "Culto principal"
     name_de: "Hauptgottesdienst"
     name_fr: "Culte principal"
-week:  # dow: 0 = Sunday … 6 = Saturday
-  - dow: [3]
-    day: Wednesday
-    day_es: miércoles
-    day_de: Mittwoch
-    day_fr: mercredi
-    name: "Prayer service"
-    name_es: "Culto de oración"
-    name_de: "Gebetsgottesdienst"
-    name_fr: "Culte de prière"
-  - dow: [1, 2, 4, 5]
-    day: "Monday, Tuesday, Thursday and Friday"
-    day_es: "lunes, martes, jueves y viernes"
-    day_de: "Montag, Dienstag, Donnerstag und Freitag"
-    day_fr: "lundi, mardi, jeudi et vendredi"
-    opens: "10:00"
+sunday:  # the rest of the Sunday, before the main service. There are no activities on other days
+  - opens: "10:00"
     name: "Home visits and discipleship for families"
     name_es: "Visitas a hogares y discipulado a familias"
     name_de: "Hausbesuche und Jüngerschaft für Familien"
     name_fr: "Visites à domicile et discipulat pour les familles"
-  - dow: [1, 2, 4, 5]
-    day: "Monday, Tuesday, Thursday and Friday"
-    day_es: "lunes, martes, jueves y viernes"
-    day_de: "Montag, Dienstag, Donnerstag und Freitag"
-    day_fr: "lundi, mardi, jeudi et vendredi"
-    opens: "15:00"
+  - opens: "15:00"
     name: "Discipleship"
     name_es: "Discipulado"
     name_de: "Jüngerschaft"

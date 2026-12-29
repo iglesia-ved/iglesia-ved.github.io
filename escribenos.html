@@ -8,7 +8,7 @@ description: "Pide oración, una visita a tu casa o información a la Iglesia Ba
 no_subscribe: true
 no_pill: true
 ---
-{%- assign casa = site.data.church.week | where: "opens", "10:00" | first -%}
+{%- assign casa = site.data.church.sunday[0] -%}{%- assign culto = site.data.church.services[0] -%}
 <section class="ask-page">
   <div class="wrap">
     <form class="gf ask" id="askForm" action="#">
@@ -22,7 +22,7 @@ no_pill: true
 
       <label class="ask__f" data-for="visita" hidden>
         <b data-i18n="ask.place">Your neighbourhood or address</b>
-        <small><span data-i18n="ask.visit_days">We visit homes on</span> {% capture d %}{% include tx.html o=casa f="day" %}{% endcapture %}{{ d | strip }}, {{ casa.opens }}.</small>
+        <small><span data-i18n="ask.visit_days">Home visits:</span> {% capture d %}{% include tx.html o=culto f="day" %}{% endcapture %}{{ d | strip }}, {{ casa.opens }}.</small>
         <input name="lugar" type="text" maxlength="160" autocomplete="street-address">
       </label>
       <label class="ask__f">
@@ -50,7 +50,7 @@ no_pill: true
       <div class="gf__thanks" role="status" tabindex="-1" hidden>
         <svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg>
         <h2><span data-i18n="gf.thanks">Thank you</span><span class="gf__who"></span>!</h2>
-        <p><span data-for="oracion" data-i18n="ask.ok_pray">We have your request and we will pray for you.</span><span data-for="visita" data-i18n="ask.ok_visit" hidden>We will write to you to agree on the day and time.</span><span data-for="evento pregunta" data-i18n="ask.ok_other" hidden>We have your message and will answer you soon.</span></p>
+        <p><span data-for="oracion" data-i18n="ask.ok_pray">We have your request and we will pray for you.</span><span data-for="visita" data-i18n="ask.ok_visit" hidden>We will write to you to arrange the visit.</span><span data-for="evento pregunta" data-i18n="ask.ok_other" hidden>We have your message and will answer you soon.</span></p>
         <a class="btn" href="/" data-i18n="ask.home">Back to the home page</a>
       </div>
     </form>

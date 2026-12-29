@@ -1,7 +1,7 @@
 ---
 layout: null
 seo_title: "Iglesia Bautista VED · Vida en Dios, San Jerónimo, Cusco"
-description: "Una joven iglesia bautista en San Jerónimo, Cusco. Te esperamos este domingo: horario, agenda de la semana, noticias y cómo visitarnos."
+description: "Una joven iglesia bautista en San Jerónimo, Cusco. Te esperamos este domingo: horario, agenda, noticias y cómo visitarnos."
 image: /assets/img/posts/2026-11-ved-church/ved-church-cusco-2026-01.jpg
 ---
 {%- assign ch = site.data.church -%}{%- assign sv = ch.services[0] -%}
@@ -26,7 +26,7 @@ image: /assets/img/posts/2026-11-ved-church/ved-church-cusco-2026-01.jpg
 
 <header class="nav"><div class="wrap">
   <a class="brand" href="/"><img src="/assets/img/logos/logo-ved-verde.png" alt=""><span>Iglesia Bautista VED<small>Vida en Dios · Cusco</small></span></a>
-  <nav aria-label="Secciones"><a href="#domingo">Visítanos</a><a href="#semana">Agenda</a><a href="/church/">Nosotros</a><a href="/updates/">Noticias</a><a href="/give/">Ofrendar</a></nav>
+  <nav aria-label="Secciones"><a href="#domingo">Visítanos</a><a href="/agenda/">Agenda</a><a href="/church/">Nosotros</a><a href="/updates/">Noticias</a><a href="/give/">Ofrendar</a></nav>
   <a class="btn btn--accent" href="#domingo">Planea tu visita</a>
 </div></header>
 
@@ -46,28 +46,17 @@ image: /assets/img/posts/2026-11-ved-church/ved-church-cusco-2026-01.jpg
       <div class="row"><a class="chip" href="/domingo.ics">＋ Añadir a mi calendario</a><a class="chip" href="https://wa.me/?text={{ 'Te invito a la Iglesia Bautista VED este domingo: ' | append: site.url | append: '/' | url_encode }}">Compartir por WhatsApp</a></div>
     </div>
     <ul class="times">
+      {%- for s in ch.sunday %}
+      <li><b>{{ s.opens }}</b><span>{{ s.name_es }}{% if forloop.first %}<br><a href="/escribenos/?para=visita">Pide una visita a tu casa</a>{% endif %}</span></li>
+      {%- endfor %}
       {%- for s in ch.services %}
-      <li><b>{{ s.opens }}</b><span>{{ s.name_es }}, {{ s.day_es }} de {{ s.opens }} a {{ s.closes }}</span></li>
+      <li class="is-main"><b>{{ s.opens }}</b><span>{{ s.name_es }}, de {{ s.opens }} a {{ s.closes }}</span></li>
       {%- endfor %}
     </ul>
   </div>
 </div>
 
-<section id="semana"><div class="wrap">
-  <span class="label">Esta semana en VED</span>
-  <h2>Siempre hay un lugar para ti.</h2>
-  <div class="week" id="week">
-    <div class="day" data-dow="0"><h3>domingo</h3>{% for s in ch.services %}<p><b>{{ s.opens }}</b>{{ s.name_es }}</p>{% endfor %}</div>
-    {%- assign dias = "domingo,lunes,martes,miércoles,jueves,viernes" | split: "," -%}
-    {%- for n in (1..5) %}
-    <div class="day" data-dow="{{ n }}"><h3>{{ dias[n] }}</h3>{% for w in ch.week %}{% if w.dow contains n %}<p>{% if w.opens %}<b>{{ w.opens }}</b>{% endif %}{{ w.name_es }}</p>{% endif %}{% endfor %}</div>
-    {%- endfor %}
-    <div class="day" data-dow="6"><h3>sábado</h3><p>Clases de música para jóvenes: piano, guitarra y violín</p></div>
-  </div>
-  <p class="home-visit">¿Quieres que te visitemos en tu casa? <a class="btn btn--dark" href="/escribenos/?para=visita">Pide una visita</a></p>
-</div></section>
-
-<section id="historia" style="padding-top:0"><div class="wrap split">
+<section id="historia"><div class="wrap split">
   <img src="/assets/img/posts/2026-11-ved-church/ved-church-cusco-2026-02.s.jpg" alt="La congregación de VED en su local" loading="lazy">
   <div>
     <span class="label">Nuestra historia</span>
@@ -140,7 +129,6 @@ image: /assets/img/posts/2026-11-ved-church/ved-church-cusco-2026-01.jpg
   var sun = new Date(now); sun.setDate(now.getDate() + ((7 - d) % 7));
   var el = document.getElementById("nextSunday");
   el.innerHTML = (d === 0 ? "Hoy, domingo " : "Domingo ") + "<em>" + sun.toLocaleDateString("es-PE", { day: "numeric", month: "long" }) + "</em>";
-  var t = document.querySelector('.day[data-dow="' + d + '"]'); if (t) { t.classList.add("is-today"); t.parentElement.scrollLeft = t.offsetLeft - t.parentElement.firstElementChild.offsetLeft; }
 })();
 </script>
 </body>

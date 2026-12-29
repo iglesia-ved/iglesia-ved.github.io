@@ -60,9 +60,9 @@ description: "Iglesia Bautista VED (Vida en Dios), una joven iglesia en Cusco, P
       <h2 class="h-sub" data-i18n="visit.title">Visit us</h2>
       <dl>
         <div><dt data-i18n="visit.where">Where</dt><dd><span data-i18n="visit.place">San Jerónimo, Cusco</span><br><span class="visit__note" data-i18n="visit.landmark">Near the Derrama Magisterial</span><br><a href="{{ site.data.church.map }}" target="_blank" rel="noopener" data-i18n="visit.map">Open in Google Maps</a></dd></div>
-        {% for sv in site.data.church.services %}<div><dt data-i18n="visit.when">When</dt><dd>{% capture d %}{% include tx.html o=sv f="day" %}{% endcapture %}{{ d | strip }}, <time>{{ sv.opens }}–{{ sv.closes }}</time><br><span class="visit__note">{% include tx.html o=sv f="name" %}</span></dd>
-          {% for w in site.data.church.week %}<dd>{% capture d %}{% include tx.html o=w f="day" %}{% endcapture %}{{ d | strip }}{% if w.opens %}, <time>{{ w.opens }}</time>{% endif %}<br><span class="visit__note">{% include tx.html o=w f="name" %}</span></dd>
-          {% endfor %}</div>{% endfor %}
+        {% assign sv = site.data.church.services[0] %}<div><dt data-i18n="visit.when">When</dt>
+          {% for w in site.data.church.sunday %}<dd>{% capture d %}{% include tx.html o=sv f="day" %}{% endcapture %}{{ d | strip }}, <time>{{ w.opens }}</time><br><span class="visit__note">{% include tx.html o=w f="name" %}</span></dd>
+          {% endfor %}<dd>{% capture d %}{% include tx.html o=sv f="day" %}{% endcapture %}{{ d | strip }}, <time>{{ sv.opens }}–{{ sv.closes }}</time><br><span class="visit__note">{% include tx.html o=sv f="name" %}</span></dd></div>
         <div><dt data-i18n="visit.home">At home</dt><dd><span data-i18n="visit.home_text">You can ask us to visit you at home.</span><br><a href="/escribenos/?para=visita" data-i18n="visit.home_btn">Request a visit</a></dd></div>
         <div><dt data-i18n="visit.write">Questions</dt><dd><a href="/escribenos/" data-i18n="ask.link">Write to us</a><br><a href="mailto:iglesiabautistaved@gmail.com">iglesiabautistaved@gmail.com</a></dd></div>
       </dl>
