@@ -15,6 +15,7 @@ image: /assets/img/posts/2026-11-ved-church/ved-church-cusco-2026-01.jpg
 <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/iglesia.css?v={{ site.time | date: "%s" }}">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/icon/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/img/icon/apple-touch-icon.png">
@@ -22,11 +23,11 @@ image: /assets/img/posts/2026-11-ved-church/ved-church-cusco-2026-01.jpg
 </head>
 <body>
 
-<div class="topbar">Domingos en {{ ch.locality }}, {{ ch.region }} · <b>{{ sv.name_es }} {{ sv.opens }}</b></div>
+<div class="topbar">Domingos en {{ ch.locality }} · <b>{{ sv.name_es }} {{ sv.opens }}</b></div>
 
 <header class="nav"><div class="wrap">
-  <a class="brand" href="/"><img src="/assets/img/logos/logo-ved-verde.png" alt=""><span>Iglesia Bautista VED<small>Vida en Dios · Cusco</small></span></a>
-  <nav aria-label="Secciones"><a href="#domingo">Visítanos</a><a href="/agenda/">Agenda</a><a href="/church/">Nosotros</a><a href="/updates/">Noticias</a><a href="/give/">Ofrendar</a></nav>
+  <a class="brand" href="/"><img src="/assets/img/logos/logo-ved-verde-156.webp" alt="" width="36" height="36"><span>Iglesia VED<small>Vida en Dios · Cusco</small></span></a>
+  <nav aria-label="Secciones"><a href="#domingo">Visítanos</a><a href="/church/">Nosotros</a><a href="/musica/">Música</a><a href="/updates/">Noticias</a><a href="/give/">Ofrendar</a></nav>
   <a class="btn btn--accent" href="#domingo">Planea tu visita</a>
 </div></header>
 
@@ -43,7 +44,7 @@ image: /assets/img/posts/2026-11-ved-church/ved-church-cusco-2026-01.jpg
       <span class="label">Este domingo</span>
       <div class="sunday__date" id="nextSunday">Domingo</div>
       <p style="color:var(--stone);margin:.6em 0 0">{{ ch.locality }}, cerca de la {{ ch.landmark }}. Ven como estés: abrimos la Biblia, cantamos y oramos juntos.</p>
-      <div class="row"><a class="chip" href="/domingo.ics">＋ Añadir a mi calendario</a><a class="chip" href="https://wa.me/?text={{ 'Te invito a la Iglesia Bautista VED este domingo: ' | append: site.url | append: '/' | url_encode }}">Compartir por WhatsApp</a></div>
+      <div class="row"><a class="chip" href="/domingo.ics">＋ Añadir a mi calendario</a><a class="chip" href="https://wa.me/?text={{ 'Te invito a la Iglesia Bautista VED este domingo: ' | append: site.url | append: '/' | url_encode | replace: '+', '%20' }}">Compartir por WhatsApp</a></div>
     </div>
     <ul class="times">
       {%- for s in ch.sunday %}
@@ -85,15 +86,16 @@ image: /assets/img/posts/2026-11-ved-church/ved-church-cusco-2026-01.jpg
 </div></section>
 
 {% if evento %}
-<section style="padding-top:0"><div class="wrap">
+<section id="evento" data-end="{{ evento.end | date: "%Y-%m-%d" }}" style="padding-top:0"><div class="wrap">
   <div class="event">
     <div class="event__date"><b>{{ evento.start | date: "%-d" }}</b>{% assign m = evento.start | date: "%-m" | minus: 1 %}{% assign meses = "enero,febrero,marzo,abril,mayo,junio,julio,agosto,septiembre,octubre,noviembre,diciembre" | split: "," %}{{ meses[m] }}</div>
     <div>
       <span class="label" style="color:var(--gold)">Próximo evento</span>
-      <h2>{% if evento.kind == "vbs" %}Escuela Bíblica de Vacaciones{% else %}{{ evento.course_es | default: evento.course }}{% endif %}</h2>
+      {%- capture evn %}{% if evento.kind == "vbs" %}Escuela Bíblica de Vacaciones{% else %}{{ evento.course_es | default: evento.course }}{% endif %}{% endcapture %}
+      <h2>{{ evn }}</h2>
       <p>Del {{ evento.start | date: "%-d" }} al {{ evento.end | date: "%-d" }} de {% assign m2 = evento.end | date: "%-m" | minus: 1 %}{{ meses[m2] }} de {{ evento.end | date: "%Y" }} · {{ evento.place_es | default: evento.place }}</p>
     </div>
-    <a class="btn btn--accent" href="/escribenos/?para=evento">Inscribirme</a>
+    <a class="btn btn--accent" href="/escribenos/?para=evento&amp;mensaje={{ evn | append: ': ' | url_encode }}">Inscribirme</a>
   </div>
 </div></section>
 {% endif %}
@@ -143,11 +145,31 @@ image: /assets/img/posts/2026-11-ved-church/ved-church-cusco-2026-01.jpg
 
 <script>
 (function () {
-  var now = new Date(), d = now.getDay();
-  var sun = new Date(now); sun.setDate(now.getDate() + ((7 - d) % 7));
-  var el = document.getElementById("nextSunday");
-  el.innerHTML = (d === 0 ? "Hoy, domingo " : "Domingo ") + "<em>" + sun.toLocaleDateString("es-PE", { day: "numeric", month: "long" }) + "</em>";
+  // hour of Cusco (UTC-5); once the main service is over, the next Sunday
+  var now = new Date(Date.now() - 5 * 36e5), d = now.getUTCDay(), over = d === 0 && now.getUTCHours() >= {{ sv.closes | slice: 0, 2 | plus: 0 }};
+  var sun = new Date(+now + (over ? 7 : (7 - d) % 7) * 864e5);
+  document.getElementById("nextSunday").innerHTML = (d === 0 && !over ? "Hoy, domingo " : "Domingo ") + "<em>" + sun.toLocaleDateString("es-PE", { day: "numeric", month: "long", timeZone: "UTC" }) + "</em>";
+
+  // an event that is over leaves by itself
+  var ev = document.getElementById("evento");
+  if (ev && ev.dataset.end < now.toISOString().slice(0, 10)) ev.hidden = true;
+
+  // this page is in Spanish; the church page also speaks English, German and French
+  var lang = navigator.language.slice(0, 2); try { lang = localStorage.ved_lang || lang; } catch (e) {}
+  var other = { en: "About the church, in English", de: "Über die Gemeinde, auf Deutsch", fr: "L’église, en français" }[lang];
+  if (other) document.querySelector(".topbar").innerHTML = '<a href="/church/" lang="' + lang + '"><b>' + other + ' ›</b></a>';
+
+  // the bar marks the section on screen
+  var links = document.querySelectorAll('.sticky a[href^="#"]');
+  if (!window.IntersectionObserver) return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      links.forEach(function (a) { if (a.hash === "#" + e.target.id) e.isIntersecting ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"); });
+    });
+  }, { rootMargin: "-45% 0px -50%" });
+  links.forEach(function (a) { io.observe(document.querySelector(a.hash)); });
 })();
 </script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="525c73d1-9c99-4be5-af16-321fc4eefe73" data-do-not-track="true" data-exclude-search="true" data-domains="ved-ministry.github.io"></script>
 </body>
 </html>

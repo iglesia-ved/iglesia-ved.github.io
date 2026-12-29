@@ -73,7 +73,7 @@ no_pill: true
     </div>
     {% include croquis.html %}
     <div class="mus__end">
-      <a class="btn" href="https://wa.me/?text={{ 'Clases de piano, guitarra y violín en San Jerónimo, Cusco. Sábados 4 p. m., S/ 10 por clase: ' | append: site.url | append: '/musica/' | url_encode }}" data-i18n="mus.share">Share on WhatsApp</a>
+      <a class="btn" href="https://wa.me/?text={{ 'Clases de piano, guitarra y violín en San Jerónimo, Cusco. Sábados 4 p. m., S/ 10 por clase: ' | append: site.url | append: '/musica/' | url_encode | replace: '+', '%20' }}" data-i18n="mus.share">Share on WhatsApp</a>
       <a class="btn" href="/assets/img/musica/flyer-clases-de-musica.jpg" download data-i18n="mus.flyer">Download the flyer</a>
       <a href="/updates/instrumentos-en-las-manos-del-creador/" data-i18n="mus.story">Meet the young people who are learning</a>
     </div>

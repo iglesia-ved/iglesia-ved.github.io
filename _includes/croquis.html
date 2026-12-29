@@ -39,7 +39,13 @@
     .croquis { grid-template-columns:minmax(0,1fr); border-radius:22px; }
     .croquis__map { order:-1; }
     .croquis__pin { font-size:13px; }
+    .croquis__side { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; padding:18px 18px 20px; }
+    .croquis__side > :is(h2, p, .croquis__go) { grid-column:1/-1; }
+    .croquis p { margin-bottom:4px; }
+    .croquis label { padding:10px 14px; font-size:15px; }
+    .croquis__go { min-height:56px; margin-top:4px; }
   }
+  @supports not selector(:has(*)) { .croquis__zoom path:first-child { display:block; } }
   @media (prefers-reduced-motion:reduce) { .croquis *, .croquis *::before { animation:none !important; transition:none !important; } }
   </style>
   <div class="croquis__side">
@@ -55,7 +61,7 @@
       <svg viewBox="0 0 1200 925" aria-hidden="true"><path pathLength="1" d="M590 344l2-11 74-13 53-4 77 6 29-23 33-17 23-2 38 4 20-4 9-2 9-61 28 8"/><path pathLength="1" d="M143 770l-2 7 36 12 14-48 10-18 75 26 45-147 2-14 30-88 10-38 17-42 117-3 30-7 13-7 23-19 12-2 10 4 7-53 74-13 53-4 77 6 29-23 33-17 23-2 38 4 29-6 9-61 28 8"/></svg>
       <div class="croquis__pin" style="left:50.42%;top:37.3%"><span>Derrama Magisterial</span></div>
       <div class="croquis__pin croquis__pin--plaza" style="left:13.08%;top:83.03%"><span>Plaza</span></div>
-      <div class="croquis__pin croquis__pin--ved" style="left:82.08%;top:24.32%"><img src="/assets/img/logos/logo-ved-verde.png" alt="" loading="lazy" width="52" height="52"><span>Iglesia VED</span></div>
+      <div class="croquis__pin croquis__pin--ved" style="left:82.08%;top:24.32%"><img src="/assets/img/logos/logo-ved-verde-156.webp" alt="" loading="lazy" width="52" height="52"><span>Iglesia VED</span></div>
     </div>
     <a class="croquis__osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>
   </div>

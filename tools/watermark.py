@@ -4,7 +4,7 @@
     python3 tools/watermark.py ORIGINALS... -o assets/img/posts/2026-11-desaguadero \\
         --name epyl-desaguadero-2026 --label "Desaguadero, Puno 2026"
 
-Writes <name>-01.jpg (+ a small <name>-01.s.jpg for cards), <name>-02.jpg... in the order given. Originals stay in the private repo.
+Writes <name>-01.jpg (+ a small <name>-01.s.jpg for cards), <name>-02.jpg... in the order given.
 """
 import argparse
 from pathlib import Path

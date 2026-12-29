@@ -14,7 +14,7 @@
   --paper-2: #EDE8E0;
   --ink: #0A0A0A;
   --ink-soft: #1A1A1A;
-  --stone: #8A8783;
+  --stone: #66625D;
   --stone-light: #B8B5B0;
   --line: #E8E2D9;
   --line-dark: rgba(248, 245, 240, 0.15);
@@ -37,7 +37,8 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 88px; }
-@media (max-width: 860px) { html { scroll-padding-top: 108px; } }
+@media (max-width: 900px) { html { scroll-padding-top: 112px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 body {
   margin: 0;
@@ -140,9 +141,10 @@ section { padding-block: clamp(56px, 12vw, 120px); position: relative; }
   background: transparent;
   color: var(--ink);
   cursor: pointer;
-  transition: background .25s, color .25s, border-color .25s;
+  transition: background .25s, color .25s, border-color .25s, transform .15s;
   white-space: nowrap;
 }
+.btn:active, .gf__opts label:active span { transform: scale(.97); filter: brightness(.92); }
 .btn:hover { background: var(--ink); color: var(--paper); }
 
 .btn.solid { background: var(--ved-green); border-color: var(--ved-green); color: var(--paper); }

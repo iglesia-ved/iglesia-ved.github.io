@@ -20,14 +20,14 @@
 <link rel="apple-touch-icon" href="/assets/img/icon/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#1F3A2E">
-<script>try{var l=localStorage.ved_lang||navigator.language.slice(0,2);if(/^(es|de|fr)$/.test(l))document.documentElement.className="i18n-pending"}catch(e){}</script>
+<script>try{var l=localStorage.ved_lang||navigator.language.slice(0,2);if(l!="en")document.documentElement.className="i18n-pending"}catch(e){}</script>
 </head>
 <body>
 
 
 <nav class="nav" id="siteNav">
   <a href="/" class="nav__brand">
-    <img src="/assets/img/logos/logo-ved-negro.png" alt="">
+    <img src="/assets/img/logos/logo-ved-negro-156.webp" alt="" width="36" height="36">
     <span>Iglesia VED</span>
   </a>
   <div class="nav__lang" role="group" aria-label="Language">
@@ -37,10 +37,9 @@
     <button data-lang="de">DE</button>
   </div>
   <div class="nav__links">
-    <a href="/"{% if page.url == "/" %} aria-current="page"{% endif %} data-i18n="nav.home">Home</a>
-    <a href="{{ site.epyl_url }}/story/" data-i18n="tab.story">Story</a>
-    <a href="/church/"{% if page.url == "/church/" %} aria-current="page"{% endif %} data-i18n="tab.church">Church</a>
-    <a href="{{ site.epyl_url }}/" data-i18n="nav.epyl">EPYL</a>
+    <a href="/church/#visit" data-i18n="nav.visit">Visit</a>
+    <a href="/church/"{% if page.url == "/church/" %} aria-current="page"{% endif %} data-i18n="nav.about">About</a>
+    <a href="/musica/"{% if page.url == "/musica/" %} aria-current="page"{% endif %} data-i18n="nav.music">Music</a>
     <a href="/updates/"{% if page.url contains "/updates/" %} aria-current="page"{% endif %} data-i18n="nav.blog">Updates</a>
     <a href="/give/"{% if page.url == "/give/" %} aria-current="page"{% endif %} data-i18n="nav.support">Give</a>
   </div>
@@ -112,7 +111,7 @@
 </footer>
 
 
-<dialog class="lightbox" id="lightbox"><div class="lightbox__track"></div><p></p><nav><button type="button" data-step="-1" aria-label="‹">‹</button><span></span><button type="button" data-step="1" aria-label="›">›</button></nav></dialog>
+<dialog class="lightbox" id="lightbox" aria-label="Fotos"><button type="button" class="lightbox__x" aria-label="Cerrar">×</button><div class="lightbox__track"></div><p></p><nav><button type="button" data-step="-1" aria-label="Foto anterior">‹</button><span></span><button type="button" data-step="1" aria-label="Foto siguiente">›</button></nav></dialog>
 <script src="/assets/js/i18n.js?v={{ site.time | date: "%s" }}"></script>
 <script src="/assets/js/main.js?v={{ site.time | date: "%s" }}"></script>
 </body>

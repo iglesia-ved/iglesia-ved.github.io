@@ -8,15 +8,15 @@ sitemap: false
 
 ## Páginas principales
 - [Inicio]({{ site.url }}/): quiénes somos y qué hacemos.
-- [Historia]({{ site.url }}/story/): el testimonio de Cristobal Churata y su llamado.
+- [Historia]({{ site.epyl_url }}/story/): el testimonio de Cristobal Churata y su llamado.
 - [Iglesia VED]({{ site.url }}/church/): la iglesia en Cusco, sus comienzos y cómo visitarla.
-- [EPYL]({{ site.url }}/epyl/): el programa de capacitación de pastores y líderes.
-- [Agenda]({{ site.url }}/agenda/): capacitaciones, escuelas bíblicas de vacaciones y viajes del año.
-- [Novedades]({{ site.url }}/updates/): informes del campo.
-- [Archivo desde 2011]({{ site.url }}/archivo/): cartas y reflexiones desde 2010.
+- [EPYL]({{ site.epyl_url }}/): el programa de capacitación de pastores y líderes.
+- [Agenda]({{ site.epyl_url }}/agenda/): capacitaciones, escuelas bíblicas de vacaciones y viajes del año.
+- [Noticias]({{ site.url }}/updates/): informes del campo.
+- [Archivo desde 2011]({{ site.epyl_url }}/archivo/): cartas y reflexiones desde 2010.
 - [Clases de música]({{ site.url }}/musica/): piano, guitarra y violín para jóvenes, los sábados a las {{ site.data.church.week[1].opens }}; {{ site.data.church.week[1].price }} por clase.
 - [Escríbenos]({{ site.url }}/escribenos/): pedir oración, una visita a casa, inscribirse o preguntar.
-- [Apoyar y venir a servir]({{ site.url }}/give/): cómo ofrendar, orar o viajar a servir.
+- [Ofrendar y venir a servir]({{ site.url }}/give/): cómo ofrendar, orar o viajar a servir.
 
 ## Contacto
 iglesiabautistaved@gmail.com · YouTube @ministerioepyl · Instagram @{{ site.instagram }}

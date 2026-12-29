@@ -44,7 +44,7 @@
   });
 
   /* ---------- Give questionnaire: bring each new step into view, copy numbers, send the optional note ---------- */
-  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-7_bQwvm407DKi0c2EkBtoyVnK6eZbVilCd8vu3LpPFIqsLMiaDjwZQEk0cFqRRc/exec"; // Google Apps Script web app (herramientas/apoyo in the private repo); while empty, falls back to email
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-7_bQwvm407DKi0c2EkBtoyVnK6eZbVilCd8vu3LpPFIqsLMiaDjwZQEk0cFqRRc/exec"; // Google Apps Script web app; while empty, falls back to email
   const TURNSTILE_KEY = "0x4AAAAAAGBjiXH6-nuFCg-d"; // Cloudflare Turnstile site key (public by design)
   // Cloudflare's check loads only when someone is about to send something, once per page
   const tsQueue = [];
@@ -65,8 +65,19 @@
   const token = (form) => form.querySelector("[name='cf-turnstile-response']")?.value || "";
   const resetCaptcha = (form) => { if (form.dataset.ts) turnstile.reset(form.dataset.ts); };
   // a plain form post (no custom headers) so Apps Script answers without a CORS preflight
-  const send = (fields) => fetch(SCRIPT_URL, { method: "POST", body: new URLSearchParams(fields) })
-    .then((r) => r.json()).then((r) => { if (!r.ok) throw r; return r; });
+  // and a time limit, so a dead connection ends in the error message and not in an endless "Sending…"
+  const ask = (url, options, seconds) => {
+    const stop = new AbortController(), clock = setTimeout(() => stop.abort(), seconds * 1000);
+    return fetch(url, { ...options, signal: stop.signal }).then((r) => r.json()).finally(() => clearTimeout(clock));
+  };
+  // Cloudflare may need a few seconds to give its code: wait for it, up to 10 s, before sending
+  const coded = async (form) => { for (let i = 0; i < 40 && !token(form); i++) await new Promise((ok) => setTimeout(ok, 250)); return token(form); };
+  const send = async (form, fields) => {
+    fields["cf-turnstile-response"] = await coded(form);
+    const r = await ask(SCRIPT_URL, { method: "POST", body: new URLSearchParams(fields) }, fields.receipt ? 90 : 25);
+    if (!r.ok) throw r;
+    return r;
+  };
   // receipts: photos shrink to 1600 px JPEG in the browser; PDFs up to 4 MB go as they are
   const asDataURL = (blob) => new Promise((ok, no) => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.onerror = no; fr.readAsDataURL(blob); });
   async function receipt(file) {
@@ -97,10 +108,13 @@
     gf.addEventListener("change", (e) => {
       recap();
       if (e.target.type !== "radio") return;
+      if (e.target.name === "from") gf.querySelectorAll('[name="amount"]').forEach((i) => { i.checked = false; }); // soles are not dollars
       if (e.target.name === "freq" || e.target.name === "who") captcha(gf, "#gfCaptcha"); // only people about to send load Cloudflare
       requestAnimationFrame(() => {
-        const next = [...gf.children].find((el) => el.offsetParent && el.compareDocumentPosition(e.target.closest("fieldset")) & Node.DOCUMENT_POSITION_PRECEDING);
-        next?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        const step = e.target.closest("fieldset");
+        const next = (e.target.name === "freq" && [...step.querySelectorAll(".gf__amt")].find((el) => el.offsetParent)) || [...gf.children].find((el) => el.offsetParent && el.compareDocumentPosition(step) & Node.DOCUMENT_POSITION_PRECEDING);
+        // move only when the next step is out of sight, and stop where it starts
+        if (next && next.getBoundingClientRect().top > innerHeight * .6) next.scrollIntoView({ block: "start" });
       });
     });
     gf.addEventListener("click", (e) => {
@@ -154,7 +168,7 @@
         showSending(true);
         sending.scrollIntoView({ behavior: "smooth", block: "center" });
         // the plane gets to land in Cusco even when Google answers fast
-        const [r] = await Promise.all([send(fields), new Promise((ok) => setTimeout(ok, 3800))]);
+        const [r] = await Promise.all([send(gf, fields), new Promise((ok) => setTimeout(ok, 3800))]);
         showSending(false);
         thank(data, !!r.mailed);
       } catch (x) {
@@ -166,7 +180,7 @@
   }
 
   /* ---------- Calendar: past activities hide from the short lists and fade in the year grid; dates and months follow the visitor's language ---------- */
-  const today = new Date().toISOString().slice(0, 10);
+  const today = new Date(Date.now() - 5 * 36e5).toISOString().slice(0, 10);
   document.querySelectorAll("#agenda .agenda-list [data-end]").forEach((li) => { if (li.dataset.end < today) li.hidden = true; });
   const agenda = document.getElementById("agenda");
   if (agenda && !agenda.querySelector(".agenda-list li:not([hidden])")) agenda.querySelector(".agenda-list").hidden = true;
@@ -247,7 +261,7 @@
     if (n < 2) return;
     const bar = document.createElement("div");
     bar.className = "gallery__bar" + (g.classList.contains("wrap") ? " wrap" : "");
-    bar.innerHTML = `<button type="button" aria-label="‹">‹</button><span></span><button type="button" aria-label="›">›</button>`;
+    bar.innerHTML = `<button type="button" aria-label="Foto anterior">‹</button><span></span><button type="button" aria-label="Foto siguiente">›</button>`;
     const [prev, pos, next] = bar.children;
     const show = (i) => { pos.textContent = `${i + 1} / ${n}`; bar.style.setProperty("--p", (i + 1) / n); prev.disabled = i === 0; next.disabled = i === n - 1; };
     const s = strip(g, show);
@@ -268,6 +282,8 @@
     lightbox.querySelector("nav span").textContent = `${i + 1} / ${lbPhotos.length}`;
   };
   const lb = lightbox && strip(lbTrack, lbShow);
+  document.querySelectorAll("[data-zoom]").forEach((p) => { p.tabIndex = 0; p.setAttribute("role", "button"); });
+  document.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.matches("[data-zoom]")) { e.preventDefault(); e.target.click(); } });
   document.addEventListener("click", (e) => {
     const step = e.target.closest("#lightbox [data-step]");
     if (step) return lb.go(lb.at() + Number(step.dataset.step));
@@ -283,7 +299,7 @@
   });
   lightbox?.addEventListener("keydown", (e) => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); lb.go(lb.at() + d); } });
 
-  /* ---------- Subscribe + analytics. Both IDs are public by design; the keys stay in the private repo. ---------- */
+  /* ---------- Subscribe + analytics. Both IDs are public by design. ---------- */
   const ANALYTICS_ID = "525c73d1-9c99-4be5-af16-321fc4eefe73"; // Umami website id; while empty, nothing is loaded
 
   // /baja/?t=… (link in every email): asks the Google script to mark the subscriber as unsubscribed
@@ -297,7 +313,7 @@
       unsub.querySelector(ok ? ".unsub__ok" : ".unsub__no").hidden = false;
     };
     if (!SCRIPT_URL || !tok) show(false);
-    else fetch(`${SCRIPT_URL}?baja=${encodeURIComponent(tok)}`).then((r) => r.json()).then((r) => show(r.ok), () => show(false));
+    else ask(`${SCRIPT_URL}?baja=${encodeURIComponent(tok)}`, {}, 25).then((r) => show(r.ok), () => show(false));
   }
 
   const subForm = document.getElementById("subscribeForm");
@@ -314,7 +330,7 @@
       const say = (key) => { note.removeAttribute("data-i18n"); note.textContent = (I18N[lang] || I18N.en)[key]; };
       const btn = subForm.querySelector("button[type=submit]");
       btn.disabled = true;
-      send({ type: "subscribe", email: subForm.EMAIL.value, website: subForm.website.value, lang, "cf-turnstile-response": token(subForm) })
+      send(subForm, { type: "subscribe", email: subForm.EMAIL.value, website: subForm.website.value, lang })
         .then(() => { say("subscribe.done"); subForm.reset(); window.umami?.track("subscribe"); })
         .catch(() => { say("subscribe.error"); btn.disabled = false; resetCaptcha(subForm); });
     });
@@ -326,6 +342,7 @@
     s.src = "https://cloud.umami.is/script.js";
     s.dataset.websiteId = ANALYTICS_ID;
     s.dataset.doNotTrack = "true";
+    s.dataset.excludeSearch = "true"; // addresses are counted without what follows the "?"
     s.dataset.domains = "ved-ministry.github.io"; // visits from local copies or previews are not counted
     document.head.append(s);
     // one event per section reached = how far people scroll
@@ -341,47 +358,53 @@
   }
 
   /* ---------- /escribenos/: prayer, home visit, sign-up or question. If it cannot be sent, the same text is offered as an email ---------- */
-  const ask = document.getElementById("askForm");
-  if (ask) {
-    const q = new URLSearchParams(location.search), want = [...ask.para].find((r) => r.value === q.get("para"));
+  const form = document.getElementById("askForm");
+  if (form) {
+    const q = new URLSearchParams(location.search), want = [...form.para].find((r) => r.value === q.get("para"));
     if (want) want.checked = true;
-    if (q.get("mensaje")) ask.mensaje.value = q.get("mensaje");
+    if (q.get("mensaje")) form.mensaje.value = q.get("mensaje");
     const sync = () => {
-      const kind = ask.para.value;
-      ask.querySelectorAll("[data-for]").forEach((el) => { el.hidden = !el.dataset.for.split(" ").includes(kind); });
-      ask.lugar.required = kind === "visita";
-      ask.mensaje.required = kind !== "visita";
-      ask.nombre.required = ask.contacto.required = kind !== "oracion";
+      const kind = form.para.value;
+      form.querySelectorAll("[data-for]").forEach((el) => { el.hidden = !el.dataset.for.split(" ").includes(kind); });
+      form.lugar.required = kind === "visita";
+      form.mensaje.required = kind !== "visita";
+      form.nombre.required = form.contacto.required = kind !== "oracion";
     };
     sync();
-    ask.addEventListener("change", sync);
-    captcha(ask, ".gf__captcha");
-    ask.addEventListener("submit", async (e) => {
+    form.addEventListener("change", (e) => { // phone keyboards leave a space after the email
+      if (e.target.matches("[type=text], textarea")) e.target.value = e.target.value.trim();
+      form.contacto.setCustomValidity("");
+      sync();
+    });
+    form.contacto.addEventListener("invalid", () => { if (form.contacto.validity.patternMismatch) form.contacto.setCustomValidity(t("ask.bad_contact")); });
+    form.contacto.addEventListener("input", () => form.contacto.setCustomValidity(""));
+    captcha(form, ".gf__captcha");
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const btn = ask.querySelector("button[type=submit]"), label = btn.firstElementChild, err = ask.querySelector(".gf__err");
-      const fields = Object.fromEntries(new FormData(ask));
+      const btn = form.querySelector("button[type=submit]"), label = btn.firstElementChild, err = form.querySelector(".gf__err");
+      const fields = Object.fromEntries(new FormData(form));
       if (fields.para !== "visita") delete fields.lugar;
       if (fields.para !== "oracion") delete fields.compartir;
       err.hidden = true;
       btn.disabled = true;
       label.textContent = t("ask.sending");
       try {
-        await send({ ...fields, type: "pedido", lang: document.documentElement.lang });
-        const box = ask.querySelector(".gf__thanks"), name = fields.nombre.trim().split(" ")[0];
+        await send(form, { ...fields, type: "pedido", lang: document.documentElement.lang });
+        const box = form.querySelector(".gf__thanks"), name = fields.nombre.trim().split(" ")[0];
         box.querySelector(".gf__who").textContent = name ? ", " + name : "";
-        ask.classList.add("is-thanked");
+        form.classList.add("is-thanked");
         box.hidden = false;
         box.focus({ preventScroll: true });
         scrollTo({ top: 0, behavior: "smooth" });
         window.umami?.track("ask", { para: fields.para });
       } catch (x) {
-        const kind = ask.querySelector("[name=para]:checked + span").textContent;
+        const kind = form.querySelector("[name=para]:checked + span").textContent;
         const body = [fields.mensaje, fields.lugar, fields.nombre, fields.contacto, fields.compartir && t("ask.share")].filter(Boolean).join("\n");
         err.querySelector("a").href = `mailto:iglesiabautistaved@gmail.com?subject=${encodeURIComponent(kind)}&body=${encodeURIComponent(body)}`;
         err.hidden = false;
         btn.disabled = false;
         label.textContent = t("ask.send");
-        resetCaptcha(ask);
+        resetCaptcha(form);
       }
     });
   }

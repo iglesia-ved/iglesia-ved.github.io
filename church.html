@@ -6,6 +6,7 @@ title_key: church.title
 eyebrow: VED Church
 eyebrow_key: nav.church
 permalink: /church/
+no_pill: true
 hero: assets/img/posts/2026-11-ved-church/ved-church-cusco-2026-01.jpg
 image: /assets/img/posts/2026-11-ved-church/ved-church-cusco-2026-01.jpg
 description: "Iglesia Bautista VED (Vida en Dios), una joven iglesia en Cusco, Perú. Cultos, historia y cómo visitarnos. A young Baptist church in Cusco, Peru."
@@ -50,10 +51,8 @@ description: "Iglesia Bautista VED (Vida en Dios), una joven iglesia en Cusco, P
     </div>
     <video class="clip" src="/assets/img/posts/2026-11-ved-church/ved-church-cusco-2026.mp4" poster="/assets/img/posts/2026-11-ved-church/ved-church-cusco-2026-video.jpg" controls playsinline preload="none"></video>
 
-    <div class="carousel reveal" id="churchCarousel" style="margin-top:var(--m-2xl)">
-      <div class="carousel__track">
-        {% for n in (1..2) %}{% for i in (1..20) %}{% assign f = i | prepend: '0' | slice: -2, 2 %}<figure class="carousel__item"><img src="/assets/img/fotos/foto-{{ f }}.jpg" alt="VED church community, Cusco" loading="lazy"></figure>{% endfor %}{% endfor %}
-      </div>
+    <div class="carousel" id="churchCarousel" tabindex="0" role="group" aria-label="Fotos de la iglesia VED">
+      {% assign fotos = "12,13,14,16,17,18,19,20" | split: "," %}{% for f in fotos %}<figure class="carousel__item"><img src="/assets/img/fotos/foto-{{ f }}.jpg" alt="VED church community, Cusco" loading="lazy"></figure>{% endfor %}
     </div>
 
     <div class="visit reveal" id="visit">
