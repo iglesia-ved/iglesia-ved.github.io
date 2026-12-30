@@ -243,7 +243,6 @@ const I18N = {
     "faq.other": "Ask another question",
 
     "hero.top_left": "SERVING SINCE 1997 · CUSCO, PERU",
-    "hero.top_right": "VEN-ID → VED",
     "hero.eyebrow": "A missionary family in the Andes",
     "hero.title": "Find out what <em>God</em> is doing in Peru.",
     "hero.sub": "For over twenty-five years, Cristobal Churata has given his life and time to the Quechua-speaking towns around Cusco — now planting a church, and raising up the next generation of pastors and leaders.",
@@ -273,7 +272,7 @@ const I18N = {
 
     "church.label": "02 · Planting a New Church",
     "church.title": "Iglesia Bautista VED",
-    "church.intro": "Years ago, Cristobal planted his first congregation, Ven-Id. Today that work is VED, “Vida en Dios” (Life in God): a young Baptist church in San Jerónimo, Cusco.",
+    "church.intro": "A young Baptist church in San Jerónimo, Cusco. VED stands for “Vida en Dios” (Life in God).",
     "church.name_label": "The Name",
     "church.name_title": "“Come and VED — see — the place.”",
     "church.name_text": "<p>We asked the young congregation to suggest a name, and we settled on VED — drawn from Matthew 28:6: “He is not here, for he has risen, as he said. Come, VED — see the place where the Lord lay.” The tomb is empty. Christ has risen. That is the one message we exist to preach to every soul in Cusco.</p>",
@@ -608,7 +607,6 @@ const I18N = {
     "faq.other": "Andere Frage stellen",
 
     "hero.top_left": "IM DIENST SEIT 1997 · CUSCO, PERU",
-    "hero.top_right": "VEN-ID → VED",
     "hero.eyebrow": "Eine Missionarsfamilie in den Anden",
     "hero.title": "Erfahre, was <em>Gott</em> in Peru tut.",
     "hero.sub": "Seit über fünfundzwanzig Jahren hat Cristobal Churata sein Leben und seine Zeit den Quechua-sprachigen Ortschaften rund um Cusco gewidmet – heute gründet er eine Gemeinde und bildet die nächste Generation von Pastoren und Leitern aus.",
@@ -638,7 +636,7 @@ const I18N = {
 
     "church.label": "02 · Gründung einer neuen Gemeinde",
     "church.title": "Iglesia Bautista VED",
-    "church.intro": "Vor Jahren gründete Cristobal seine erste Gemeinde, Ven-Id. Heute ist daraus VED geworden, „Vida en Dios“ (Leben in Gott): eine junge Baptistengemeinde in San Jerónimo, Cusco.",
+    "church.intro": "Eine junge Baptistengemeinde in San Jerónimo, Cusco. VED steht für „Vida en Dios“ (Leben in Gott).",
     "church.name_label": "Der Name",
     "church.name_title": "„Kommt und VED – seht – die Stätte.“",
     "church.name_text": "<p>Wir baten die junge Gemeinde, Namen vorzuschlagen, und entschieden uns für VED – abgeleitet aus Matthäus 28,6: „Er ist nicht hier; er ist auferstanden, wie er gesagt hat. Kommt her und seht die Stätte, wo er gelegen hat.“ Das Grab ist leer. Christus ist auferstanden. Das ist die eine Botschaft, für die wir jeder Seele in Cusco predigen.</p>",
@@ -973,7 +971,6 @@ const I18N = {
     "faq.other": "Poser une autre question",
 
     "hero.top_left": "AU SERVICE DEPUIS 1997 · CUSCO, PÉROU",
-    "hero.top_right": "VEN-ID → VED",
     "hero.eyebrow": "Une famille missionnaire dans les Andes",
     "hero.title": "Découvrez ce que <em>Dieu</em> fait au Pérou.",
     "hero.sub": "Depuis plus de vingt-cinq ans, Cristobal Churata a donné sa vie et son temps aux villages quechuas des environs de Cusco — aujourd'hui, il plante une église et forme la nouvelle génération de pasteurs et de responsables.",
@@ -1003,7 +1000,7 @@ const I18N = {
 
     "church.label": "02 · Implantation d'une nouvelle église",
     "church.title": "Iglesia Bautista VED",
-    "church.intro": "Il y a des années, Cristobal a planté sa première congrégation, Ven-Id. Aujourd’hui, cette œuvre est VED, « Vida en Dios » (Vie en Dieu) : une jeune église baptiste à San Jerónimo, Cusco.",
+    "church.intro": "Une jeune église baptiste à San Jerónimo, Cusco. VED veut dire « Vida en Dios » (Vie en Dieu).",
     "church.name_label": "Le Nom",
     "church.name_title": "« Venez et VED — voyez — le lieu. »",
     "church.name_text": "<p>Nous avons demandé à la jeune congrégation de proposer des noms, et nous avons choisi VED — tiré de Matthieu 28.6 : « Il n'est point ici ; il est ressuscité, comme il l'avait dit. Venez, voyez le lieu où il était couché. » Le tombeau est vide. Christ est ressuscité. C'est là l'unique message que nous existons pour prêcher à chaque âme de Cusco.</p>",
@@ -1363,7 +1360,7 @@ const I18N = {
     "story.stat3": "Hijos: Cesia, Caleb y Camila",
     "story.stat4": "Años sirviendo a Cristo en Cusco",
     "church.title": "Iglesia Bautista VED",
-    "church.intro": "Hace años, Cristobal plantó su primera congregación, Ven-Id. Hoy esa obra es VED, «Vida en Dios»: una joven iglesia bautista en San Jerónimo, Cusco.",
+    "church.intro": "Una joven iglesia bautista en San Jerónimo, Cusco. VED significa «Vida en Dios».",
     "church.name_label": "El nombre",
     "church.name_title": "«Venid, VED el lugar.»",
     "church.name_text": "<p>Pedimos a la joven congregación que propusiera un nombre, y elegimos VED, tomado de Mateo 28:6: «No está aquí, pues ha resucitado, como dijo. Venid, ved el lugar donde fue puesto el Señor». La tumba está vacía. Cristo ha resucitado. Ese es el único mensaje que existimos para predicar a cada alma en Cusco.</p>",
