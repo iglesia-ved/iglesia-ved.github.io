@@ -8,7 +8,7 @@ author: Cristobal Churata
 social:
   name: Iglesia Bautista VED
   links:
-    - https://www.instagram.com/epyl_getsemani/
+    - https://www.instagram.com/iglesia_ved/
 plugins: [jekyll-seo-tag, jekyll-sitemap]
 webmaster_verifications:
   google: 4QRyJC7hb7rg_xJuqChzbO7LcowRVnHZy9KCPQyijnc
@@ -20,7 +20,7 @@ permalink: /updates/:title/
 exclude: [tools, README.md, go/README.md]
 
 # Instagram account of the church (without @). For now the church has only Instagram.
-instagram: "epyl_getsemani"
+instagram: "iglesia_ved"
 
 # Sister site: the EPYL ministry (story, training, agenda, letters and archive live there)
 epyl_url: https://epylministry.github.io
