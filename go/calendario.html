@@ -1,0 +1,33 @@
+---
+layout: null
+permalink: /go/calendario/
+sitemap: false
+---
+{%- assign ch = site.data.church -%}{%- assign sv = ch.services[0] -%}{%- comment -%} Peru is UTC-5 all year {%- endcomment -%}{%- assign oh = sv.opens | slice: 0, 2 | plus: 5 | prepend: "0" | slice: -2, 2 -%}{%- assign om = sv.opens | slice: 3, 2 -%}{%- assign chh = sv.closes | slice: 0, 2 | plus: 5 | prepend: "0" | slice: -2, 2 -%}{%- assign cm = sv.closes | slice: 3, 2 -%}
+{%- capture titulo %}{{ sv.name_es }} · Iglesia Bautista VED{% endcapture -%}
+{%- capture lugar %}Iglesia Bautista VED, {{ ch.locality }}, {{ ch.region }} (cerca de la {{ ch.landmark }}){% endcapture -%}
+{%- capture detalle %}Cómo llegar: {{ ch.map }}
+{{ site.url }}/{% endcapture -%}
+{%- capture google %}https://calendar.google.com/calendar/render?action=TEMPLATE&text={{ titulo | url_encode }}&dates=20270103T{{ oh }}{{ om }}00Z/20270103T{{ chh }}{{ cm }}00Z&ctz=America/Lima&recur={{ 'RRULE:FREQ=WEEKLY;BYDAY=SU' | url_encode }}&location={{ lugar | url_encode }}&details={{ detalle | url_encode }}{% endcapture -%}
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Añadir el culto del domingo a tu calendario · Iglesia VED</title>
+<meta name="robots" content="noindex">
+<script>
+// iPhone, iPad y Mac abren el .ics en su calendario. Android y el resto: Google Calendar.
+(function () {
+  var ua = navigator.userAgent, apple = /iPhone|iPad|iPod|Macintosh/.test(ua) && !/Android/.test(ua);
+  location.replace(apple ? "/domingo.ics" : {{ google | jsonify }});
+})();
+</script>
+<style>body{font:17px/1.5 system-ui,sans-serif;max-width:32rem;margin:3rem auto;padding:0 1.2rem;color:#033534}a{display:block;margin:.8rem 0;padding:.8rem 1rem;border-radius:999px;background:#033534;color:#F8F5F0;text-align:center;text-decoration:none}a+a{background:#E1D9CA;color:#033534}</style>
+</head>
+<body>
+<p>{{ sv.name_es }}: domingos de {{ sv.opens }} a {{ sv.closes }}, {{ ch.locality }}.</p>
+<a href="{{ google }}">Añadir a Google Calendar</a>
+<a href="/domingo.ics">Añadir en iPhone u otro calendario</a>
+</body>
+</html>

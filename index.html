@@ -40,7 +40,7 @@ image: /assets/img/posts/2026-11-ved-church/ved-church-cusco-2026-01.jpg
       <span class="label" data-i18n="home.this">Este domingo</span>
       <div class="sunday__date" id="nextSunday">Domingo</div>
       <p style="color:var(--stone);margin:.6em 0 0">{{ ch.locality }}, <span data-i18n="home.near">cerca de la {{ ch.landmark }}</span>.</p>
-      <div class="row"><a class="chip" href="/domingo.ics" data-i18n="home.ics">＋ Añadir a mi calendario</a><a class="chip" id="shareSunday" data-i18n="mus.share" href="https://wa.me/?text={{ 'Te invito a la Iglesia Bautista VED este domingo: ' | append: site.url | append: '/' | url_encode | replace: '+', '%20' }}">Compartir por WhatsApp</a></div>
+      <div class="row"><a class="chip" href="/go/calendario/" data-i18n="home.ics">＋ Añadir a mi calendario</a><a class="chip" id="shareSunday" data-i18n="mus.share" href="https://wa.me/?text={{ 'Te invito a la Iglesia Bautista VED este domingo: ' | append: site.url | append: '/' | url_encode | replace: '+', '%20' }}">Compartir por WhatsApp</a></div>
     </div>
     <ul class="times">
       {%- for s in ch.sunday %}
