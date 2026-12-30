@@ -217,7 +217,7 @@
     s.dataset.websiteId = ANALYTICS_ID;
     s.dataset.doNotTrack = "true";
     s.dataset.excludeSearch = "true"; // addresses are counted without what follows the "?"
-    s.dataset.domains = "ved-ministry.github.io"; // visits from local copies or previews are not counted
+    s.dataset.domains = "iglesia-ved.github.io"; // visits from local copies or previews are not counted
     document.head.append(s);
     // one event per section reached = how far people scroll
     const seen = new IntersectionObserver((entries) => {

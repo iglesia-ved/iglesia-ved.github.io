@@ -15,7 +15,7 @@ webmaster_verifications:
 defaults:
   - scope: { path: "assets" }
     values: { sitemap: false }
-url: https://ved-ministry.github.io
+url: https://iglesia-ved.github.io
 permalink: /updates/:title/
 exclude: [tools, README.md, go/README.md]
 
